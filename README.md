@@ -7,6 +7,9 @@ ChatGPT のサイト機能で作ったサイトを、Firebase（ログイン・�
 | 場所 | 内容 |
 | --- | --- |
 | `public/` | サイト本体（HTML / CSS / JS / 画像）。ビルド不要でそのまま公開できます |
+| `public/ui-polish.css` | 見た目の最終調整（最後に読み込まれる）。ヘッダー・ヒーロー画像・カード・文字サイズ・押しやすさはここで上書き |
+| `public/theme-ai.css` | デザイン一新の層（藍・白・朱、見出しは明朝、ボタンは丸型）。いちばん最後に読み込まれる。`index.html` からこの1行を外すと以前の見た目に戻る |
+| `public/kantan.html` / `kantan.js` / `kantan.css` | 「かんたん版」。同じデータ・同じ機能のまま、下のメニューを「いま・みんな・わたし」の3つにした別ページ。`index.html` のスクリプトや `?v=` を変えたら、ここにも同じ変更を入れる |
 | `public/firebase-config.js` | Firebase プロジェクトの接続情報（**要設定**） |
 | `public/firebase-backend.js` | 以前の `/api/*` サーバーの代わり。Firestore と Google ログインで同じ機能を提供 |
 | `firestore.rules` | データベースのアクセス権（誰が何を読める・書けるか） |
