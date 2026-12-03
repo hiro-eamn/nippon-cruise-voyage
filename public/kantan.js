@@ -124,7 +124,7 @@ community=ktCommunity;
 function ktMe(){
  if(accountLoading)return '<div class="kt-page"><h1 class="kt-title">わたし</h1><p class="kt-quiet">ログインの状態を確かめています…</p></div>';
  const signed=!!appAccount;
- const top=signed?`<section class="kt-profile"><button class="kt-profile-face" onclick="profile()" aria-label="名前と顔の絵を変える">${avatarMarkup(data.avatar,data.avatarImage)}</button><div><b>${esc(data.name)}さん</b><small>スタンプ ${total()}個 ・ 旅とも ${encounterItems('friends').length}人 ・ 投稿 ${myPostTotal}件</small></div><button class="kt-wide" onclick="profile()">名前と顔の絵を変える</button></section>`
+ const top=signed?`<section class="kt-profile"><button class="kt-profile-face" onclick="profile()" aria-label="名前と顔の絵を変える">${avatarMarkup(data.avatar,data.avatarImage)}</button><div><b>${esc(data.name)}さん</b><small><span>スタンプ ${total()}個</span><span>旅とも ${encounterItems('friends').length}人</span><span>投稿 ${myPostTotal}件</span></small></div><button class="kt-wide" onclick="profile()">名前と顔の絵を変える</button></section>`
  :`<section class="kt-do" aria-label="ログイン"><h2>ログインすると、記録が残ります</h2><p>写真をのせたり、準備のチェックを残したりできます。見るだけなら、ログインはいりません。</p><button class="kt-go" onclick="showLogin()">${ktIcon('me')}<span>ログインする</span></button></section>`;
  return `<div class="kt-page kt-me"><h1 class="kt-title">わたし</h1>${top}
  <section class="kt-block" aria-label="旅のこと"><h2>旅のこと</h2>${ktRow('assets/voyage-hero.webp','ご予約と旅の準備','持ち物や書類のチェック',"go('trip')")}${ktRow('assets/ports/y-yamashita.webp','旅の予定表','自分の予定も足せます',"go('plan')")}${ktRow('assets/ports/h-goryokaku.webp','寄港地のツアー',(data.tourBookings||[]).length?`お申し込み済み ${(data.tourBookings||[]).length}件`:'港での観光をえらぶ',"go('tours')")}</section>
