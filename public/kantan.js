@@ -1,0 +1,141 @@
+/* 「かんたん版」(kantan.html) だけで読み込む上書き層。
+   元のアプリと同じデータ・同じ機能を使い、画面の入口だけを作り替える。
+   きまり: 下のメニューは3つ。1画面に「緑の大きなボタン」は1つ (=いま押すボタン)。
+   ほかの機能は消さず、「わたし」の中にしまう。 */
+const ktIcons={
+ now:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/>',
+ people:'<circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.3"/><path d="M3 19.5a6 6 0 0 1 12 0M15.5 15.2a4.2 4.2 0 0 1 5.5 4.3"/>',
+ me:'<circle cx="12" cy="8.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ ticket:'<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
+ chat:'<path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+ camera:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13.5" r="3.5"/>',
+ stamp:'<path d="M8 14h8l-1-5a4 4 0 1 0-6 0Zm-4 4a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2H4Zm0 4h16"/>',
+ ship:'<path d="M3 15h18l-3 5H6zM7 15v-5h10v5M10 10V6h4v4M2 22q3-2 5 0t5 0 5 0 5 0"/>',
+ pin:'<path d="M12 21s6.5-5.8 6.5-11.2a6.5 6.5 0 0 0-13 0C5.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/>',
+ bus:'<rect x="5" y="3" width="14" height="16" rx="4"/><path d="M5 11h14M8 19v2m8-2v2M9 15h.01M15 15h.01"/>',
+ bag:'<rect x="5" y="8" width="14" height="12" rx="3"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
+ eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+ qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/>',
+ arrow:'<path d="m9 5 7 7-7 7"/>',
+ back:'<path d="m15 5-7 7 7 7"/>'
+};
+const ktIcon=n=>`<svg class="kt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ktIcons[n]||''}</svg>`;
+const ktMainTabs=['home','community','mypage'];
+let ktFrom='home',ktWho='all',ktMapTask=null;
+
+/* 押すと別の画面へ進む、白い行 */
+function ktRow(ic,name,sub,act){return `<button class="kt-row" onclick="${act}"><i>${ktIcon(ic)}</i><span><b>${name}</b>${sub?`<small>${sub}</small>`:''}</span>${ktIcon('arrow')}</button>`}
+
+/* ---------- いま ---------- */
+const ktPrep=['パスポートなど、本人確認の書類を用意する','乗船の書類を用意する','集合する場所と時間を確かめる','お薬と手荷物を用意する'];
+function ktNowCard(){
+ if(onboard())return `<section class="kt-now is-port" aria-label="いまの状況"><p class="kt-now-place">${ktIcon('pin')}4日目 ・ 函館に停泊中</p><div class="kt-now-main"><div><small>船に戻る時刻</small><strong>17:00</strong></div><em>あと<br>2時間30分</em></div></section>`;
+ if(after())return `<section class="kt-now" aria-label="いまの状況"><p class="kt-now-place">${ktIcon('ship')}日本一周 10日間の旅</p><div class="kt-now-main is-text"><div><small>10日間の旅、おつかれさまでした</small><strong>おかえりなさい</strong></div></div></section>`;
+ const days=data.status===6?3:sampleCountdownDays();
+ return `<section class="kt-now" aria-label="いまの状況"><p class="kt-now-place">${ktIcon('ship')}日本一周 10日間の旅</p><div class="kt-now-main"><div><small>出港まで</small><strong>あと${days}日</strong></div><em>${esc(sampleDepartureLabel())}<br>横浜から</em></div></section>`
+}
+function ktDoCard(){
+ const head='<p class="kt-do-label"><i></i>いま、すること</p>';
+ if(onboard())return `<section class="kt-do" aria-label="いま、すること">${head}<h2>函館の街を歩く</h2><p>行き先を押すと、地図が道を案内します。</p>
+ <button class="kt-go" onclick="ktMap()">${ktIcon('pin')}<span>おすすめの場所を見る</span></button>
+ <div class="kt-pair"><button class="kt-sub" onclick="ktMap('bus')">${ktIcon('bus')}<span>近くの<br>バス停へ</span></button><button class="kt-sub" onclick="ktMap('ship')">${ktIcon('ship')}<span>船へ<br>帰る道</span></button></div><p class="kt-fine">時刻や場所は見本です。</p></section>`;
+ if(after())return `<section class="kt-do" aria-label="いま、すること">${head}<h2>旅の写真を、1枚のせる</h2><p>ひとことを添えると、同じ船に乗ったみなさんに届きます。</p><button class="kt-go" onclick="newPost()">${ktIcon('camera')}<span>写真をのせる</span></button></section>`;
+ const next=ktPrep.findIndex((_,i)=>!data.checks.includes(i)),done=data.checks.length;
+ const dots=`<div class="kt-steps" role="img" aria-label="準備は4つのうち${done}つ済み">${ktPrep.map((_,i)=>`<i class="${data.checks.includes(i)?'is-done':''}">${data.checks.includes(i)?ktIcon('check'):i+1}</i>`).join('')}<span>4つのうち ${done}つ 済み</span></div>`;
+ if(next<0)return `<section class="kt-do" aria-label="いま、すること">${head}<h2>準備は、ととのいました</h2><p>あとは出港の日を待つだけです。旅の流れを見ておきませんか。</p>${dots}<button class="kt-go" onclick="go('plan')">${ktIcon('cal')}<span>旅の予定を見る</span></button></section>`;
+ return `<section class="kt-do" aria-label="いま、すること">${head}<h2>${ktPrep[next]}</h2><p>済んだら、下のボタンを押してください。</p>${dots}<button class="kt-go" onclick="checkItem(${next},true)">${ktIcon('check')}<span>できました</span></button><button class="kt-link" onclick="packing()">持ち物と服装を見る</button></section>`
+}
+function ktOtherRows(){
+ const bookings=(data.tourBookings||[]).length,help=ktRow('chat','こまったら相談する','日本語でお手伝いします',"go('support')");
+ if(onboard())return ktRow('cal','今日の予定を見る','食事や催しの時間',"planDay=4;go('plan')")+ktRow('ship','船の中の地図','レストランやラウンジの場所',"go('shipMap')")+help;
+ if(after())return ktRow('stamp','スタンプ帳を見る','訪れた港と、旅とも',"go('stamp')")+ktRow('ship','次の船旅をさがす','',"courses()")+help;
+ return ktRow('cal','旅の予定を見る','10日間の流れ',"go('plan')")+ktRow('ticket','寄港地のツアーをえらぶ',bookings?`お申し込み済み ${bookings}件`:'港での観光',"go('tours')")+help
+}
+function ktTogether(){
+ const posts=allPosts().slice(0,2);
+ return `<section class="kt-block" aria-label="みんなのひとこま"><h2>みんなのひとこま</h2>${posts.length?posts.map(p=>{const img=postImages(p)[0];return `<button class="kt-mini" onclick="postDetail('${p.id}')">${img?`<span class="kt-mini-photo" style="background-image:url('${esc(img)}')"></span>`:`<span class="kt-mini-photo is-face">${avatarMarkup(p.avatar,p.avatarImage)}</span>`}<span class="kt-mini-text"><b>${esc(p.name)}</b><small>${esc(p.title)}</small></span>${ktIcon('arrow')}</button>`}).join(''):`<p class="kt-quiet">${feedLoaded?'まだ投稿がありません。':'読み込んでいます…'}</p>`}<button class="kt-wide" onclick="go('community')">みんなの写真を見る</button></section>`
+}
+function ktSenryu(){
+ if(typeof voyageSenryu==='undefined')return '';
+ const i=Math.floor(Date.now()/86400000)%voyageSenryu.length,lines=voyageSenryu[i].split('/');
+ return `<section class="kt-senryu" aria-label="きょうの船旅川柳　${lines.join('　')}"><small>きょうの船旅川柳</small><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p>${(typeof senryuArt!=='undefined'&&senryuArt[i])||''}</section>`
+}
+function ktHome(){
+ return `<div class="kt-page kt-home"><p class="kt-hello">${esc(data.name)}さん、${greetingWord()}</p>${ktNowCard()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2>${ktOtherRows()}</section>${ktTogether()}${ktSenryu()}</div>`
+}
+home=ktHome;
+
+/* 「いま」の3つのボタン → 地図をひらき、準備ができたら道案内まで進める */
+function ktMap(task){ktMapTask=task||null;go('portMap');if(ktMapTask)ktMapRun(0)}
+function ktMapRun(n){
+ if(!ktMapTask||tab!=='portMap')return void(ktMapTask=null);
+ if(portMapState.map&&portMapState.pins&&!portMapState.busy){
+  const t=ktMapTask;ktMapTask=null;
+  setTimeout(()=>{if(tab!=='portMap')return;if(t==='bus')findNearestPortBus();else if(t==='ship'){const p=portMapCurrent();if(p)startPortRoute({locate:true,destination:p.port})}},700);
+  return
+ }
+ if(n<80)setTimeout(()=>ktMapRun(n+1),300);else ktMapTask=null
+}
+
+/* 地図の画面: 港の名前を見出しにし、下に「バス停へ」「船へ帰る」の2つを並べる */
+function ktShipRoute(){const p=portMapCurrent();if(p)startPortRoute({locate:true,destination:p.port})}
+function ktMapTidy(){
+ const p=portMapState.guide?portMapCurrent():null,h=document.querySelector('.gm-head h1');
+ if(h&&p)h.textContent=p.name+'の地図';
+ const bus=document.getElementById('port-nearest-button');
+ if(bus&&!document.getElementById('kt-ship-cta'))bus.insertAdjacentHTML('afterend',`<button id="kt-ship-cta" class="gm-cta" onclick="ktShipRoute()">${ktIcon('ship')}<span>船へ帰る</span></button>`)
+}
+
+/* ---------- みんな ---------- */
+function ktFriendIds(){return [...new Set([...encounterItems('friends').map(f=>f.id),...followIds])]}
+function ktPost(p){
+ const img=postImages(p)[0],more=postImages(p).length-1,liked=!!p.liked||data.likes.includes(p.id);
+ return `<article class="kt-post">${img?`<button class="kt-post-photo" onclick="postDetail('${p.id}')" aria-label="${esc(p.name)}さんの写真を大きく見る"><img loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(p.place||'旅')}の写真">${more>0?`<em>ほか${more}枚</em>`:''}</button>`:''}<div class="kt-post-body"><div class="kt-post-who"><i>${avatarMarkup(p.avatar,p.avatarImage)}</i><b>${esc(p.name)}</b>${p.place?`<span>${esc(p.place)}</span>`:''}</div><p>${esc(p.title)}</p><div class="kt-post-acts"><button class="${liked?'is-on':''}" aria-pressed="${liked}" onclick="like('${p.id}')"><b>${liked?'♥':'♡'}</b>いいね ${p.likes||0}</button><button onclick="postDetail('${p.id}')">${ktIcon('chat')}コメント ${commentCount(p.id)}</button></div></div></article>`
+}
+function ktCommunity(){
+ const friends=encounterItems('friends'),ids=ktFriendIds();
+ if(!ids.length)ktWho='all';
+ const posts=allPosts().filter(p=>ktWho==='all'||ids.includes(p.authorId));
+ return `<div class="kt-page kt-everyone"><h1 class="kt-title">みんな</h1><p class="kt-lead">同じ船のみなさんと、写真やひとことを見せ合えます。</p>
+ <button class="kt-go" onclick="newPost()">${ktIcon('camera')}<span>写真をのせる</span></button>
+ <section class="kt-block kt-friends" aria-label="旅とも（船で出会った人）"><h2>旅とも<small>船で出会った人</small></h2>${friends.length?`<div class="kt-faces">${friends.map(f=>`<button onclick="encounterDetail('friends','${esc(f.id)}')"><i>${avatarMarkup(f.avatar,f.avatarImage)}</i><span>${esc(f.name)}</span></button>`).join('')}</div>`:'<p class="kt-quiet">仲よくなった人と、おたがいのQRを見せ合うと、ここに顔がならびます。</p>'}<button class="kt-wide" onclick="showMyFriendQR()">${ktIcon('qr')}旅ともを記録する</button></section>
+ <section class="kt-block" aria-label="みんなの写真"><h2>${ktWho==='friends'?'旅ともの写真':'みんなの写真'}</h2>${ids.length?`<div class="kt-seg" role="group" aria-label="だれの写真を見るか">${[['all','みんな'],['friends','旅ともだけ']].map(([k,n])=>`<button class="${ktWho===k?'is-on':''}" aria-pressed="${ktWho===k}" onclick="ktWho='${k}';render()">${n}</button>`).join('')}</div>`:''}
+ ${posts.length?posts.map(ktPost).join(''):`<p class="kt-quiet">${!feedLoaded?'読み込んでいます…':ktWho==='friends'?'旅ともの投稿は、まだありません。':'まだ投稿がありません。最初の1枚をのせてみませんか。'}</p>`}
+ ${feedNext?'<button class="kt-wide" onclick="refreshFeed(true)">前の投稿を見る</button>':''}<button class="kt-link" onclick="showCommunityRules()">投稿するときのお約束</button></section></div>`
+}
+community=ktCommunity;
+
+/* ---------- わたし ---------- */
+function ktMe(){
+ if(accountLoading)return '<div class="kt-page"><h1 class="kt-title">わたし</h1><p class="kt-quiet">ログインの状態を確かめています…</p></div>';
+ const signed=!!appAccount;
+ const top=signed?`<section class="kt-profile"><button class="kt-profile-face" onclick="profile()" aria-label="名前と顔の絵を変える">${avatarMarkup(data.avatar,data.avatarImage)}</button><div><b>${esc(data.name)}さん</b><small>スタンプ ${total()}個 ・ 旅とも ${encounterItems('friends').length}人 ・ 投稿 ${myPostTotal}件</small></div><button class="kt-wide" onclick="profile()">名前と顔の絵を変える</button></section>`
+ :`<section class="kt-do" aria-label="ログイン"><h2>ログインすると、記録が残ります</h2><p>写真をのせたり、準備のチェックを残したりできます。見るだけなら、ログインはいりません。</p><button class="kt-go" onclick="showLogin()">${ktIcon('me')}<span>ログインする</span></button></section>`;
+ return `<div class="kt-page kt-me"><h1 class="kt-title">わたし</h1>${top}
+ <section class="kt-block" aria-label="旅のこと"><h2>旅のこと</h2>${ktRow('bag','ご予約と旅の準備','持ち物や書類のチェック',"go('trip')")}${ktRow('cal','旅の予定表','自分の予定も足せます',"go('plan')")}${ktRow('ticket','寄港地のツアー',(data.tourBookings||[]).length?`お申し込み済み ${(data.tourBookings||[]).length}件`:'港での観光をえらぶ',"go('tours')")}</section>
+ <section class="kt-block" aria-label="思い出"><h2>思い出</h2>${ktRow('stamp','スタンプ帳',`${Object.keys(data.visits).length}港 ・ スタンプ${total()}個`,"go('stamp')")}${signed?ktRow('camera','自分の投稿',`${myPostTotal}件`,'showMyPosts()'):''}</section>
+ <section class="kt-block" aria-label="こまったとき"><h2>こまったとき</h2>${ktRow('chat','相談する','日本語でお手伝いします',"go('support')")}${ktRow('help','使い方を見る','',"showQuickGuide()")}${ktRow('eye','画面を試す','乗船前・乗船中・下船後の見本','openTest()')}</section>
+ <details class="kt-drawer"><summary>アカウントとデータ</summary>${signed?`<div id="account-sync">${accountStatus()}</div><button onclick="exportAccount()">自分のデータをダウンロード</button>`:''}<button onclick="showCommunityRules()">ご利用案内</button>${signed?'<button onclick="accountLink(event)">ログアウト</button>':''}${guestImportPanel()}${feedbackIsAdmin?'<h3>管理者メニュー</h3><button onclick="loadFeedback()">改善要望</button><button onclick="showReports()">投稿の通報</button><button onclick="showAudit()">操作履歴</button><button onclick="showBackups()">バックアップ</button>':''}</details></div>`
+}
+myPage=ktMe;
+
+/* ---------- 下のメニュー3つ・もどるボタン ---------- */
+const ktBaseGo=go;
+go=function(next){if(ktMainTabs.includes(next))ktFrom=next;ktBaseGo(next)};
+const ktBaseRender=render;
+render=function(){
+ ktBaseRender();
+ const main=ktMainTabs.includes(tab);
+ if(main)ktFrom=tab;
+ $('#nav').innerHTML=[['home','now','いま'],['community','people','みんな'],['mypage','me','わたし']].map(([id,i,n])=>`<button class="${ktFrom===id?'active':''}" onclick="go('${id}')" ${ktFrom===id?'aria-current="page"':''}><span class="navicon">${ktIcon(i)}</span>${n}</button>`).join('');
+ if(!main)$('#main').insertAdjacentHTML('afterbegin',`<button class="kt-back" onclick="go('${ktFrom}')">${ktIcon('back')}<span>「${{home:'いま',community:'みんな',mypage:'わたし'}[ktFrom]}」にもどる</span></button>`);
+ if(tab==='portMap')ktMapTidy();
+ document.body.dataset.ktTab=tab;
+};
+/* はじめて開いたときの4枚の案内は自動では出さない (開いたらすぐ「いま、すること」が見えるように)。
+   案内は「わたし」→「使い方を見る」からいつでも見られる。 */
+if(document.querySelector('#modal .voyage-onboarding'))closeModal();
+render();
