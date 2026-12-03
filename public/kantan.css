@@ -191,3 +191,12 @@ html body .kt-scenes b{align-self:end;font-size:19px;line-height:1.4}
 html body .kt-scenes small{align-self:start;font-size:15px;line-height:1.5;color:var(--kt-sub)}
 html body .kt-sample{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:8px 8px 8px 16px;border-radius:18px;background:#f6e9c9;color:#5f4716;font-size:16px;font-weight:700;line-height:1.5}
 html body .kt-sample button{flex:none;min-height:48px;margin:0;padding:6px 16px;border:1.5px solid #c9ad6c!important;border-radius:999px!important;background:#fff!important;color:#5f4716!important;font-size:16px;font-weight:700;box-shadow:none!important}
+html body .kt-spots b,html body .kt-spots small{letter-spacing:0}
+/* せまい画面では、行き先を1つずつ縦にならべる (名前が切れないように) */
+@media(max-width:350px){
+ html body .kt-spots{grid-template-columns:1fr}
+ html body .kt-spots button{grid-template-columns:84px 1fr;grid-template-rows:auto auto;column-gap:12px;padding:0;text-align:left;align-content:center;min-height:68px}
+ html body .kt-spots button span{grid-row:1/3;height:68px;margin:0}
+ html body .kt-spots b{align-self:end;font-size:17px;padding:0}
+ html body .kt-spots small{align-self:start;font-size:15px;padding:0}
+}
