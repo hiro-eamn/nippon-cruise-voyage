@@ -67,9 +67,17 @@ function ktSenryu(){
  return `<section class="kt-senryu" aria-label="きょうの船旅川柳　${lines.join('　')}"><small>きょうの船旅川柳</small><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p>${(typeof senryuArt!=='undefined'&&senryuArt[i])||''}</section>`
 }
 function ktHome(){
- return `<div class="kt-page kt-home"><p class="kt-hello">${esc(data.name)}さん、${greetingWord()}</p>${ktNowCard()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2>${ktOtherRows()}</section>${ktTogether()}${ktSenryu()}</div>`
+ return `<div class="kt-page kt-home">${ktSampleBar()}<p class="kt-hello">${esc(data.name)}さん、${greetingWord()}</p>${ktNowCard()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2>${ktOtherRows()}</section>${ktTogether()}${ktSenryu()}</div>`
 }
 home=ktHome;
+
+/* 「画面を試す」: 3つの場面を写真でえらぶ。見本のあいだは「いま」の上に、もどすボタンを出す */
+const ktScenes=[[0,'assets/voyage-hero.webp','出発の前','準備をすすめる画面'],[1,'assets/ports/h-kanemori.webp','旅のとちゅう','港に着いた日の画面'],[2,'assets/voyage-couple.webp','帰ってから','思い出をのこす画面']];
+function ktSceneNow(){return onboard()?1:after()?2:0}
+function ktSetScene(i){data.status=i;previewMode=i!==0;closeModal();if(tab==='home')render();else go('home');window.scrollTo(0,0)}
+function ktTest(){modal(`<h2>画面を試す</h2><p class="kt-test-lead">見たい場面を押してください。あとで、もとにもどせます。</p><div class="kt-scenes">${ktScenes.map(([i,src,n,sub])=>`<button class="${ktSceneNow()===i?'is-on':''}" onclick="ktSetScene(${i})"><span style="background-image:url('${src}')"></span><b>${n}</b><small>${ktSceneNow()===i?'いま見ている画面':sub}</small></button>`).join('')}</div>`)}
+function ktSampleBar(){const i=ktSceneNow();return i?`<div class="kt-sample" role="status"><span>「${ktScenes[i][2]}」の見本</span><button onclick="ktSetScene(0)">もとにもどす</button></div>`:''}
+openTest=ktTest;
 
 /* 「いま」の3つのボタン → 地図をひらき、準備ができたら道案内まで進める */
 function ktMap(task){ktMapTask=task||null;go('portMap');if(ktMapTask)ktMapRun(0)}
@@ -118,9 +126,9 @@ function ktMe(){
  const top=signed?`<section class="kt-profile"><button class="kt-profile-face" onclick="profile()" aria-label="名前と顔の絵を変える">${avatarMarkup(data.avatar,data.avatarImage)}</button><div><b>${esc(data.name)}さん</b><small>スタンプ ${total()}個 ・ 旅とも ${encounterItems('friends').length}人 ・ 投稿 ${myPostTotal}件</small></div><button class="kt-wide" onclick="profile()">名前と顔の絵を変える</button></section>`
  :`<section class="kt-do" aria-label="ログイン"><h2>ログインすると、記録が残ります</h2><p>写真をのせたり、準備のチェックを残したりできます。見るだけなら、ログインはいりません。</p><button class="kt-go" onclick="showLogin()">${ktIcon('me')}<span>ログインする</span></button></section>`;
  return `<div class="kt-page kt-me"><h1 class="kt-title">わたし</h1>${top}
- <section class="kt-block" aria-label="旅のこと"><h2>旅のこと</h2>${ktRow('bag','ご予約と旅の準備','持ち物や書類のチェック',"go('trip')")}${ktRow('cal','旅の予定表','自分の予定も足せます',"go('plan')")}${ktRow('ticket','寄港地のツアー',(data.tourBookings||[]).length?`お申し込み済み ${(data.tourBookings||[]).length}件`:'港での観光をえらぶ',"go('tours')")}</section>
+ <section class="kt-block" aria-label="旅のこと"><h2>旅のこと</h2>${ktRow('assets/voyage-hero.webp','ご予約と旅の準備','持ち物や書類のチェック',"go('trip')")}${ktRow('assets/ports/y-yamashita.webp','旅の予定表','自分の予定も足せます',"go('plan')")}${ktRow('assets/ports/h-goryokaku.webp','寄港地のツアー',(data.tourBookings||[]).length?`お申し込み済み ${(data.tourBookings||[]).length}件`:'港での観光をえらぶ',"go('tours')")}</section>
  <section class="kt-block" aria-label="思い出"><h2>思い出</h2>${ktRow('stamp','スタンプ帳',`${Object.keys(data.visits).length}港 ・ スタンプ${total()}個`,"go('stamp')")}${signed?ktRow('camera','自分の投稿',`${myPostTotal}件`,'showMyPosts()'):''}</section>
- <section class="kt-block" aria-label="こまったとき"><h2>こまったとき</h2>${ktRow('chat','相談する','日本語でお手伝いします',"go('support')")}${ktRow('help','使い方を見る','',"showQuickGuide()")}${ktRow('eye','画面を試す','乗船前・乗船中・下船後の見本','openTest()')}</section>
+ <section class="kt-block" aria-label="こまったとき"><h2>こまったとき</h2>${ktRow('chat','相談する','日本語でお手伝いします',"go('support')")}${ktRow('help','使い方を見る','',"showQuickGuide()")}${ktRow('eye','画面を試す','旅のとちゅうや、帰ってからの見本','ktTest()')}</section>
  <details class="kt-drawer"><summary>アカウントとデータ</summary>${signed?`<div id="account-sync">${accountStatus()}</div><button onclick="exportAccount()">自分のデータをダウンロード</button>`:''}<button onclick="showCommunityRules()">ご利用案内</button>${signed?'<button onclick="accountLink(event)">ログアウト</button>':''}${guestImportPanel()}${feedbackIsAdmin?'<h3>管理者メニュー</h3><button onclick="loadFeedback()">改善要望</button><button onclick="showReports()">投稿の通報</button><button onclick="showAudit()">操作履歴</button><button onclick="showBackups()">バックアップ</button>':''}</details></div>`
 }
 myPage=ktMe;

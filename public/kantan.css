@@ -181,3 +181,13 @@ html body nav#nav button.active .navicon{background:none!important}
 html body .kt-now-photo{height:108px}
 html body .kt-home{gap:16px}
 html body .kt-do{gap:12px;padding:16px 16px 18px}
+/* 画面を試す (kt-3) */
+html body .kt-test-lead{margin:0 0 14px;font-size:17px;line-height:1.7;color:var(--kt-sub)}
+html body .kt-scenes{display:grid;gap:10px}
+html body .kt-scenes button{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto;align-content:center;column-gap:14px;width:100%;min-height:88px;margin:0;padding:8px;border:1.5px solid var(--kt-line)!important;border-radius:20px!important;background:#fff!important;color:var(--kt-ink)!important;text-align:left;box-shadow:none!important;font-weight:500}
+html body .kt-scenes button.is-on{border:2px solid var(--kt-green)!important;background:#f1f7f4!important}
+html body .kt-scenes span{grid-row:1/3;height:72px;border-radius:14px;background:#dfe7e3 center/cover no-repeat}
+html body .kt-scenes b{align-self:end;font-size:19px;line-height:1.4}
+html body .kt-scenes small{align-self:start;font-size:15px;line-height:1.5;color:var(--kt-sub)}
+html body .kt-sample{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:8px 8px 8px 16px;border-radius:18px;background:#f6e9c9;color:#5f4716;font-size:16px;font-weight:700;line-height:1.5}
+html body .kt-sample button{flex:none;min-height:48px;margin:0;padding:6px 16px;border:1.5px solid #c9ad6c!important;border-radius:999px!important;background:#fff!important;color:#5f4716!important;font-size:16px;font-weight:700;box-shadow:none!important}
