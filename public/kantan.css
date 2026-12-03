@@ -200,3 +200,9 @@ html body .kt-spots b,html body .kt-spots small{letter-spacing:0}
  html body .kt-spots b{align-self:end;font-size:17px;padding:0}
  html body .kt-spots small{align-self:start;font-size:15px;padding:0}
 }
+/* ログインがいるボタンの下の、ひとこと (kt-5) */
+html body .kt-need,html body .kt-do p.kt-need{margin:-4px 0 0;font-size:15px;line-height:1.6;color:var(--kt-sub);text-align:center}
+html body .kt-everyone>.kt-need{margin-top:-10px}
+/* 案内の中のチェック欄を大きく */
+html body #modal label:has(>input[type=checkbox]){display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;line-height:1.5}
+html body #modal input[type=checkbox]{flex:none;width:26px;height:26px;margin:0;accent-color:var(--kt-green)}
