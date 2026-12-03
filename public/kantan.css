@@ -211,3 +211,6 @@ html body .kt-profile small{display:flex;flex-wrap:wrap;gap:0 14px}
 html body .kt-profile small span{white-space:nowrap}
 html body #modal input[type=file]{width:100%;min-height:68px;padding:8px;font-size:16px;line-height:1.5;border-radius:18px}
 html body #modal input[type=file]::file-selector-button{min-height:50px;margin-right:12px;padding:0 20px;border:0;border-radius:14px;background:var(--kt-green);color:#fff;font:inherit;font-size:17px;font-weight:700}
+/* kt-7: 小さすぎる文字を14pxまで上げる */
+html body header .bell-caption,html body header .headerActions button>span:not(.notification-badge){font-size:14px!important}
+html body main .tiny-kicker,html body main .pl-kind,html body main .sync-status{font-size:14px!important}
