@@ -27,36 +27,39 @@ const ktMainTabs=['home','community','mypage'];
 let ktFrom='home',ktWho='all',ktMapTask=null;
 
 /* 押すと別の画面へ進む、白い行 */
-function ktRow(ic,name,sub,act){return `<button class="kt-row" onclick="${act}"><i>${ktIcon(ic)}</i><span><b>${name}</b>${sub?`<small>${sub}</small>`:''}</span>${ktIcon('arrow')}</button>`}
+function ktRow(ic,name,sub,act){return `<button class="kt-row" onclick="${act}">${ic.includes('/')?`<i class="is-photo" style="background-image:url('${ic}')"></i>`:`<i>${ktIcon(ic)}</i>`}<span><b>${name}</b>${sub?`<small>${sub}</small>`:''}</span>${ktIcon('arrow')}</button>`}
 
 /* ---------- いま ---------- */
 const ktPrep=['パスポートなど、本人確認の書類を用意する','乗船の書類を用意する','集合する場所と時間を確かめる','お薬と手荷物を用意する'];
+const ktNowPhoto=(src,ic,label)=>`<div class="kt-now-photo" style="background-image:url('${src}')" role="img" aria-label="旅の写真"><p class="kt-now-place">${ktIcon(ic)}${label}</p></div>`;
+const ktSpots=[['h-market','函館朝市','海の幸'],['h-kanemori','赤レンガ倉庫','おみやげ'],['h-goryokaku','五稜郭公園','星形のお堀']];
 function ktNowCard(){
- if(onboard())return `<section class="kt-now is-port" aria-label="いまの状況"><p class="kt-now-place">${ktIcon('pin')}4日目 ・ 函館に停泊中</p><div class="kt-now-main"><div><small>船に戻る時刻</small><strong>17:00</strong></div><em>あと<br>2時間30分</em></div></section>`;
- if(after())return `<section class="kt-now" aria-label="いまの状況"><p class="kt-now-place">${ktIcon('ship')}日本一周 10日間の旅</p><div class="kt-now-main is-text"><div><small>10日間の旅、おつかれさまでした</small><strong>おかえりなさい</strong></div></div></section>`;
+ if(onboard())return `<section class="kt-now is-port" aria-label="いまの状況">${ktNowPhoto('assets/ports/h-kanemori.webp','pin','4日目 ・ 函館に停泊中')}<div class="kt-now-main"><div><small>船に戻る時刻</small><strong>17:00</strong></div><em>あと<br>2時間30分</em></div></section>`;
+ if(after())return `<section class="kt-now" aria-label="いまの状況">${ktNowPhoto('assets/voyage-couple.webp','ship','日本一周 10日間の旅')}<div class="kt-now-main is-text"><div><small>10日間の旅、おつかれさまでした</small><strong>おかえりなさい</strong></div></div></section>`;
  const days=data.status===6?3:sampleCountdownDays();
- return `<section class="kt-now" aria-label="いまの状況"><p class="kt-now-place">${ktIcon('ship')}日本一周 10日間の旅</p><div class="kt-now-main"><div><small>出港まで</small><strong>あと${days}日</strong></div><em>${esc(sampleDepartureLabel())}<br>横浜から</em></div></section>`
+ return `<section class="kt-now" aria-label="いまの状況">${ktNowPhoto('assets/voyage-hero.webp','ship','日本一周 10日間の旅')}<div class="kt-now-main"><div><small>出港まで</small><strong>あと${days}日</strong></div><em>${esc(sampleDepartureLabel())}<br>横浜から</em></div></section>`
 }
 function ktDoCard(){
  const head='<p class="kt-do-label"><i></i>いま、すること</p>';
- if(onboard())return `<section class="kt-do" aria-label="いま、すること">${head}<h2>函館の街を歩く</h2><p>行き先を押すと、地図が道を案内します。</p>
- <button class="kt-go" onclick="ktMap()">${ktIcon('pin')}<span>おすすめの場所を見る</span></button>
+ if(onboard())return `<section class="kt-do" aria-label="いま、すること">${head}<h2>函館の街を歩く</h2><p>写真を押すと、地図がひらきます。</p>
+ <div class="kt-spots">${ktSpots.map(([id,n,sub])=>`<button onclick="ktMap('spot:${id}')"><span style="background-image:url('assets/ports/${id}.webp')"></span><b>${n}</b><small>${sub}</small></button>`).join('')}</div>
+ <button class="kt-go" onclick="ktMap()">${ktIcon('pin')}<span>地図をひらく</span></button>
  <div class="kt-pair"><button class="kt-sub" onclick="ktMap('bus')">${ktIcon('bus')}<span>近くの<br>バス停へ</span></button><button class="kt-sub" onclick="ktMap('ship')">${ktIcon('ship')}<span>船へ<br>帰る道</span></button></div><p class="kt-fine">時刻や場所は見本です。</p></section>`;
  if(after())return `<section class="kt-do" aria-label="いま、すること">${head}<h2>旅の写真を、1枚のせる</h2><p>ひとことを添えると、同じ船に乗ったみなさんに届きます。</p><button class="kt-go" onclick="newPost()">${ktIcon('camera')}<span>写真をのせる</span></button></section>`;
  const next=ktPrep.findIndex((_,i)=>!data.checks.includes(i)),done=data.checks.length;
- const dots=`<div class="kt-steps" role="img" aria-label="準備は4つのうち${done}つ済み">${ktPrep.map((_,i)=>`<i class="${data.checks.includes(i)?'is-done':''}">${data.checks.includes(i)?ktIcon('check'):i+1}</i>`).join('')}<span>4つのうち ${done}つ 済み</span></div>`;
+ const dots=`<div class="kt-steps" role="img" aria-label="準備は4つのうち${done}つ済み">${ktPrep.map((_,i)=>`<i class="${data.checks.includes(i)?'is-done':''}">${data.checks.includes(i)?ktIcon('check'):i+1}</i>`).join('')}<span>${done<4?`のこり ${4-done}つ`:'ぜんぶ済み'}</span></div>`;
  if(next<0)return `<section class="kt-do" aria-label="いま、すること">${head}<h2>準備は、ととのいました</h2><p>あとは出港の日を待つだけです。旅の流れを見ておきませんか。</p>${dots}<button class="kt-go" onclick="go('plan')">${ktIcon('cal')}<span>旅の予定を見る</span></button></section>`;
- return `<section class="kt-do" aria-label="いま、すること">${head}<h2>${ktPrep[next]}</h2><p>済んだら、下のボタンを押してください。</p>${dots}<button class="kt-go" onclick="checkItem(${next},true)">${ktIcon('check')}<span>できました</span></button><button class="kt-link" onclick="packing()">持ち物と服装を見る</button></section>`
+ return `<section class="kt-do" aria-label="いま、すること">${head}<h2>${ktPrep[next]}</h2>${dots}<button class="kt-go" onclick="checkItem(${next},true)">${ktIcon('check')}<span>できました</span></button><button class="kt-link" onclick="packing()">持ち物と服装を見る</button></section>`
 }
 function ktOtherRows(){
  const bookings=(data.tourBookings||[]).length,help=ktRow('chat','こまったら相談する','日本語でお手伝いします',"go('support')");
  if(onboard())return ktRow('cal','今日の予定を見る','食事や催しの時間',"planDay=4;go('plan')")+ktRow('ship','船の中の地図','レストランやラウンジの場所',"go('shipMap')")+help;
- if(after())return ktRow('stamp','スタンプ帳を見る','訪れた港と、旅とも',"go('stamp')")+ktRow('ship','次の船旅をさがす','',"courses()")+help;
- return ktRow('cal','旅の予定を見る','10日間の流れ',"go('plan')")+ktRow('ticket','寄港地のツアーをえらぶ',bookings?`お申し込み済み ${bookings}件`:'港での観光',"go('tours')")+help
+ if(after())return ktRow('stamp','スタンプ帳を見る','訪れた港と、旅とも',"go('stamp')")+ktRow('assets/voyage-hero.webp','次の船旅をさがす','コースを見る',"courses()")+help;
+ return ktRow('assets/ports/y-yamashita.webp','旅の予定を見る','10日間の流れ',"go('plan')")+ktRow('assets/ports/h-goryokaku.webp','寄港地のツアーをえらぶ',bookings?`お申し込み済み ${bookings}件`:'港での観光',"go('tours')")+help
 }
 function ktTogether(){
- const posts=allPosts().slice(0,2);
- return `<section class="kt-block" aria-label="みんなのひとこま"><h2>みんなのひとこま</h2>${posts.length?posts.map(p=>{const img=postImages(p)[0];return `<button class="kt-mini" onclick="postDetail('${p.id}')">${img?`<span class="kt-mini-photo" style="background-image:url('${esc(img)}')"></span>`:`<span class="kt-mini-photo is-face">${avatarMarkup(p.avatar,p.avatarImage)}</span>`}<span class="kt-mini-text"><b>${esc(p.name)}</b><small>${esc(p.title)}</small></span>${ktIcon('arrow')}</button>`}).join(''):`<p class="kt-quiet">${feedLoaded?'まだ投稿がありません。':'読み込んでいます…'}</p>`}<button class="kt-wide" onclick="go('community')">みんなの写真を見る</button></section>`
+ const all=allPosts(),posts=[...all.filter(p=>postImages(p)[0]),...all.filter(p=>!postImages(p)[0])].slice(0,2);
+ return `<section class="kt-block" aria-label="みんなのひとこま"><h2>みんなのひとこま</h2>${posts.length?`<div class="kt-snaps n${posts.length}">${posts.map(p=>{const img=postImages(p)[0];return `<button onclick="postDetail('${p.id}')" aria-label="${esc(p.name)}さんの投稿を見る">${img?`<span class="kt-snap-photo" style="background-image:url('${esc(img)}')"></span>`:`<span class="kt-snap-photo is-face">${avatarMarkup(p.avatar,p.avatarImage)}</span>`}<b>${esc(p.name)}</b><small>${esc(p.title)}</small></button>`}).join('')}</div>`:`<p class="kt-quiet">${feedLoaded?'まだ投稿がありません。':'読み込んでいます…'}</p>`}<button class="kt-wide" onclick="go('community')">${ktIcon('people')}みんなの写真を見る</button></section>`
 }
 function ktSenryu(){
  if(typeof voyageSenryu==='undefined')return '';
@@ -74,7 +77,7 @@ function ktMapRun(n){
  if(!ktMapTask||tab!=='portMap')return void(ktMapTask=null);
  if(portMapState.map&&portMapState.pins&&!portMapState.busy){
   const t=ktMapTask;ktMapTask=null;
-  setTimeout(()=>{if(tab!=='portMap')return;if(t==='bus')findNearestPortBus();else if(t==='ship'){const p=portMapCurrent();if(p)startPortRoute({locate:true,destination:p.port})}},700);
+  setTimeout(()=>{if(tab!=='portMap')return;if(t.startsWith('spot:'))selectPortSpot(t.slice(5));else if(t==='bus')findNearestPortBus();else if(t==='ship'){const p=portMapCurrent();if(p)startPortRoute({locate:true,destination:p.port})}},700);
   return
  }
  if(n<80)setTimeout(()=>ktMapRun(n+1),300);else ktMapTask=null
@@ -99,7 +102,7 @@ function ktCommunity(){
  const friends=encounterItems('friends'),ids=ktFriendIds();
  if(!ids.length)ktWho='all';
  const posts=allPosts().filter(p=>ktWho==='all'||ids.includes(p.authorId));
- return `<div class="kt-page kt-everyone"><h1 class="kt-title">みんな</h1><p class="kt-lead">同じ船のみなさんと、写真やひとことを見せ合えます。</p>
+ return `<div class="kt-page kt-everyone"><div class="kt-banner" style="background-image:url('assets/voyage-couple.webp')"><h1 class="kt-title">みんな</h1></div><p class="kt-lead">同じ船のみなさんと、写真やひとことを見せ合えます。</p>
  <button class="kt-go" onclick="newPost()">${ktIcon('camera')}<span>写真をのせる</span></button>
  <section class="kt-block kt-friends" aria-label="旅とも（船で出会った人）"><h2>旅とも<small>船で出会った人</small></h2>${friends.length?`<div class="kt-faces">${friends.map(f=>`<button onclick="encounterDetail('friends','${esc(f.id)}')"><i>${avatarMarkup(f.avatar,f.avatarImage)}</i><span>${esc(f.name)}</span></button>`).join('')}</div>`:'<p class="kt-quiet">仲よくなった人と、おたがいのQRを見せ合うと、ここに顔がならびます。</p>'}<button class="kt-wide" onclick="showMyFriendQR()">${ktIcon('qr')}旅ともを記録する</button></section>
  <section class="kt-block" aria-label="みんなの写真"><h2>${ktWho==='friends'?'旅ともの写真':'みんなの写真'}</h2>${ids.length?`<div class="kt-seg" role="group" aria-label="だれの写真を見るか">${[['all','みんな'],['friends','旅ともだけ']].map(([k,n])=>`<button class="${ktWho===k?'is-on':''}" aria-pressed="${ktWho===k}" onclick="ktWho='${k}';render()">${n}</button>`).join('')}</div>`:''}
