@@ -24,7 +24,7 @@ const ktIcons={
 };
 const ktIcon=n=>`<svg class="kt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ktIcons[n]||''}</svg>`;
 const ktMainTabs=['home','community','mypage'];
-let ktFrom='home',ktWho='all',ktMapTask=null;
+let ktFrom='home',ktWho='all',ktMapTask=null,ktShown='',ktEnterT=0;
 
 /* 押すと別の画面へ進む、白い行 */
 function ktRow(ic,name,sub,act){return `<button class="kt-row" onclick="${act}">${ic.includes('/')?`<i class="is-photo" style="background-image:url('${ic}')"></i>`:`<i>${ktIcon(ic)}</i>`}<span><b>${name}</b>${sub?`<small>${sub}</small>`:''}</span>${ktIcon('arrow')}</button>`}
@@ -146,6 +146,8 @@ render=function(){
  if(!main)$('#main').insertAdjacentHTML('afterbegin',`<button class="kt-back" onclick="go('${ktFrom}')">${ktIcon('back')}<span>「${{home:'いま',community:'みんな',mypage:'わたし'}[ktFrom]}」にもどる</span></button>`);
  if(tab==='portMap')ktMapTidy();
  document.body.dataset.ktTab=tab;
+ /* 画面が変わったときだけ、ふわっと出す (同じ画面の描き直しでは動かさない) */
+ const m=$('#main');if(ktShown!==tab){ktShown=tab;m.classList.add('kt-enter');clearTimeout(ktEnterT);ktEnterT=setTimeout(()=>m.classList.remove('kt-enter'),900)}
 };
 /* はじめて開いたときの4枚の案内は自動では出さない (開いたらすぐ「いま、すること」が見えるように)。
    案内は「わたし」→「使い方を見る」からいつでも見られる。 */

@@ -214,3 +214,47 @@ html body #modal input[type=file]::file-selector-button{min-height:50px;margin-r
 /* kt-7: 小さすぎる文字を14pxまで上げる */
 html body header .bell-caption,html body header .headerActions button>span:not(.notification-badge){font-size:14px!important}
 html body main .tiny-kicker,html body main .pl-kind,html body main .sync-status{font-size:14px!important}
+
+/* ---------- kt-8: 背景の柄 (青海波) を画面に固定し、細かな仕上げ ---------- */
+html{background:#f8f3ea}
+html body{background:transparent!important}
+/* iPhone では background-attachment:fixed が効かないので、固定した層を1枚しく */
+html body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(120% 60% at 50% 0%,rgba(248,243,234,.96) 0%,rgba(248,243,234,.55) 55%,rgba(248,243,234,0) 100%),
+ linear-gradient(180deg,rgba(248,243,234,0) 55%,rgba(31,98,102,.07) 100%),
+ #f8f3ea url('assets/kt-seigaiha.svg') 0 0/76px auto}
+html body main{background:transparent!important}
+/* 上の帯と下のメニューは、すりガラス */
+html body header{background:rgba(250,246,240,.82)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(176,142,79,.22)}
+html body nav#nav{background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(176,142,79,.28)!important;box-shadow:0 10px 28px rgba(40,50,48,.16)!important}
+/* 見出しの前に、金の小さな波 */
+html body main .kt-block>h2{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px}
+html body main .kt-block>h2::before{content:"";flex:none;width:26px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12' fill='none' stroke='%23b08e4f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 8q3-6 6 0t6 0 6 0 6 0'/%3E%3C/svg%3E") center/contain no-repeat}
+html body main .kt-block>h2 small{margin-left:0}
+/* 写真の下のふちを、波の形に */
+html body .kt-now-photo::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14V8q15-8 30 0t30 0 30 0 30 0v6z' fill='%23fff'/%3E%3C/svg%3E") 0 0/120px 14px repeat-x}
+html body .kt-now-photo .kt-now-place{bottom:18px;z-index:2}
+html body .kt-now{border:1px solid rgba(176,142,79,.25)}
+html body .kt-now-main strong{background:linear-gradient(transparent 82%,rgba(214,180,106,.45) 82%);display:inline-block;padding:0 2px}
+html body .kt-now-main.is-text strong{background:none}
+/* 「いま、すること」の赤い点が、ゆっくり呼吸する */
+html body .kt-do{background:rgba(241,247,244,.94);box-shadow:0 10px 26px rgba(22,74,77,.10)}
+html body .kt-do-label i{position:relative}
+html body .kt-do-label i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--kt-coral);opacity:0;animation:kt-pulse 2.6s ease-out infinite}
+@keyframes kt-pulse{0%{transform:scale(.5);opacity:.7}70%,100%{transform:scale(1.5);opacity:0}}
+/* 押したときの手ごたえ */
+html body .kt-row,html body .kt-wide,html body .kt-sub,html body .kt-go,html body .kt-spots button,html body .kt-snaps button,html body .kt-scenes button,html body .kt-back,html body nav#nav button{transition:transform .12s ease,background-color .12s ease,box-shadow .12s ease}
+html body .kt-row:active,html body .kt-wide:active,html body .kt-sub:active,html body .kt-spots button:active,html body .kt-snaps button:active,html body .kt-scenes button:active,html body .kt-back:active{transform:scale(.98)}
+html body .kt-go{background:linear-gradient(180deg,#27767a,#1b5a5e)!important;box-shadow:0 8px 18px rgba(22,74,77,.28),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body .kt-go:active{transform:scale(.98)}
+html body .kt-row>i:not(.is-photo){background:linear-gradient(160deg,#eef5f1,#d9e8e3)}
+html body .kt-row>i.is-photo,html body .kt-spots button span,html body .kt-scenes span{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html body .kt-senryu{background:rgba(255,253,248,.92);border-color:rgba(176,142,79,.35)}
+/* 画面を切り替えたとき、ふわっと現れる */
+@keyframes kt-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html body main.kt-enter .kt-page>*{animation:kt-rise .42s cubic-bezier(.2,.7,.2,1) both}
+html body main.kt-enter .kt-page>*:nth-child(2){animation-delay:.05s}
+html body main.kt-enter .kt-page>*:nth-child(3){animation-delay:.1s}
+html body main.kt-enter .kt-page>*:nth-child(4){animation-delay:.15s}
+html body main.kt-enter .kt-page>*:nth-child(n+5){animation-delay:.2s}
+@media(prefers-reduced-motion:reduce){html body main.kt-enter .kt-page>*{animation:none}html body .kt-do-label i::after{animation:none}}
