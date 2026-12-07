@@ -38,7 +38,7 @@ function ktNowCard(){
  if(onboard())return `<section class="kt-now is-port" aria-label="いまの状況">${ktNowPhoto('assets/ports/h-kanemori.webp','pin','4日目 ・ 函館に停泊中')}<div class="kt-now-main"><div><small>船に戻る時刻</small><strong>17:00</strong></div><em>あと<br>2時間30分</em></div></section>`;
  if(after())return `<section class="kt-now" aria-label="いまの状況">${ktNowPhoto('assets/voyage-couple.webp','ship','日本一周 10日間の旅')}<div class="kt-now-main is-text"><div><small>10日間の旅、おつかれさまでした</small><strong>おかえりなさい</strong></div></div></section>`;
  const days=data.status===6?3:sampleCountdownDays();
- return `<section class="kt-now" aria-label="いまの状況">${ktNowPhoto('assets/voyage-hero.webp','ship','日本一周 10日間の旅')}<div class="kt-now-main"><div><small>出港まで</small><strong>あと${days}日</strong></div><em>${esc(sampleDepartureLabel())}<br>横浜から</em></div></section>`
+ return `<section class="kt-now" aria-label="いまの状況">${ktNowPhoto('assets/voyage-hero.webp','ship','日本一周 10日間の旅')}<div class="kt-now-main"><div><small>出港まで</small><strong><span>あと</span>${days}<span>日</span></strong></div><em>${esc(sampleDepartureLabel())}<br>横浜から</em></div></section>`
 }
 function ktDoCard(){
  const head='<p class="kt-do-label"><i></i>いま、すること</p>';
@@ -68,7 +68,7 @@ function ktSenryu(){
  return `<section class="kt-senryu" aria-label="きょうの船旅川柳　${lines.join('　')}"><small>きょうの船旅川柳</small><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p>${(typeof senryuArt!=='undefined'&&senryuArt[i])||''}</section>`
 }
 function ktHome(){
- return `<div class="kt-page kt-home">${ktSampleBar()}<p class="kt-hello">${esc(data.name)}さん、${greetingWord()}</p>${ktNowCard()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2>${ktOtherRows()}</section>${ktTogether()}${ktSenryu()}</div>`
+ return `<div class="kt-page kt-home">${ktSampleBar()}<p class="kt-hello">${esc(data.name)}さん、${greetingWord()}</p>${ktNowCard()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2><div class="kt-list">${ktOtherRows()}</div></section>${ktTogether()}${ktSenryu()}</div>`
 }
 home=ktHome;
 
@@ -127,9 +127,9 @@ function ktMe(){
  const top=signed?`<section class="kt-profile"><button class="kt-profile-face" onclick="profile()" aria-label="名前と顔の絵を変える">${avatarMarkup(data.avatar,data.avatarImage)}</button><div><b>${esc(data.name)}さん</b><small><span>スタンプ ${total()}個</span><span>旅とも ${encounterItems('friends').length}人</span><span>投稿 ${myPostTotal}件</span></small></div><button class="kt-wide" onclick="profile()">名前と顔の絵を変える</button></section>`
  :`<section class="kt-do" aria-label="ログイン"><h2>ログインすると、記録が残ります</h2><p>写真をのせたり、準備のチェックを残したりできます。見るだけなら、ログインはいりません。</p><button class="kt-go" onclick="showLogin()">${ktIcon('me')}<span>ログインする</span></button></section>`;
  return `<div class="kt-page kt-me"><h1 class="kt-title">わたし</h1>${top}
- <section class="kt-block" aria-label="旅のこと"><h2>旅のこと</h2>${ktRow('assets/voyage-hero.webp','ご予約と旅の準備','持ち物や書類のチェック',"go('trip')")}${ktRow('assets/ports/y-yamashita.webp','旅の予定表','自分の予定も足せます',"go('plan')")}${ktRow('assets/ports/h-goryokaku.webp','寄港地のツアー',(data.tourBookings||[]).length?`お申し込み済み ${(data.tourBookings||[]).length}件`:'港での観光をえらぶ',"go('tours')")}</section>
- <section class="kt-block" aria-label="思い出"><h2>思い出</h2>${ktRow('stamp','スタンプ帳',`${Object.keys(data.visits).length}港 ・ スタンプ${total()}個`,"go('stamp')")}${signed?ktRow('camera','自分の投稿',`${myPostTotal}件`,'showMyPosts()'):''}</section>
- <section class="kt-block" aria-label="こまったとき"><h2>こまったとき</h2>${ktRow('chat','相談する','日本語でお手伝いします',"go('support')")}${ktRow('help','使い方を見る','',"showQuickGuide()")}${ktRow('eye','画面を試す','旅のとちゅうや、帰ってからの見本','ktTest()')}</section>
+ <section class="kt-block" aria-label="旅のこと"><h2>旅のこと</h2><div class="kt-list">${ktRow('assets/voyage-hero.webp','ご予約と旅の準備','持ち物や書類のチェック',"go('trip')")}${ktRow('assets/ports/y-yamashita.webp','旅の予定表','自分の予定も足せます',"go('plan')")}${ktRow('assets/ports/h-goryokaku.webp','寄港地のツアー',(data.tourBookings||[]).length?`お申し込み済み ${(data.tourBookings||[]).length}件`:'港での観光をえらぶ',"go('tours')")}</div></section>
+ <section class="kt-block" aria-label="思い出"><h2>思い出</h2><div class="kt-list">${ktRow('stamp','スタンプ帳',`${Object.keys(data.visits).length}港 ・ スタンプ${total()}個`,"go('stamp')")}${signed?ktRow('camera','自分の投稿',`${myPostTotal}件`,'showMyPosts()'):''}</div></section>
+ <section class="kt-block" aria-label="こまったとき"><h2>こまったとき</h2><div class="kt-list">${ktRow('chat','相談する','日本語でお手伝いします',"go('support')")}${ktRow('help','使い方を見る','',"showQuickGuide()")}${ktRow('eye','画面を試す','旅のとちゅうや、帰ってからの見本','ktTest()')}</div></section>
  <details class="kt-drawer"><summary>アカウントとデータ</summary>${signed?`<div id="account-sync">${accountStatus()}</div><button onclick="exportAccount()">自分のデータをダウンロード</button>`:''}<button onclick="showCommunityRules()">ご利用案内</button>${signed?'<button onclick="accountLink(event)">ログアウト</button>':''}${guestImportPanel()}${feedbackIsAdmin?'<h3>管理者メニュー</h3><button onclick="loadFeedback()">改善要望</button><button onclick="showReports()">投稿の通報</button><button onclick="showAudit()">操作履歴</button><button onclick="showBackups()">バックアップ</button>':''}</details></div>`
 }
 myPage=ktMe;
