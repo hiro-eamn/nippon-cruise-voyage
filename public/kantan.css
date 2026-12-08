@@ -303,3 +303,40 @@ html body .kt-seg{border:1px solid var(--kt-hair);background:#efe8dc}
 html body .kt-post-acts button{border:1px solid #ddd3c5!important}
 html body .kt-sample{border:1px solid rgba(176,142,79,.35);background:#f8ecd0}
 @media(max-width:370px){html body .kt-now-main strong{font-size:46px}html body .kt-now-main strong span{font-size:20px}html body .kt-now-main.is-text strong{font-size:27px}}
+
+/* ---------- kt-10: 固定した背景をはっきり見せる / 上の帯をすっきり / 垢抜け ---------- */
+/* 背景: 上は朝日の色、下は海の色。波の柄は濃く。いちばん下に、動かない波 */
+html{background:#f7f1e6}
+html body::before{background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 170' preserveAspectRatio='none'%3E%3Cg fill='%231f6266'%3E%3Cpath d='M0 50q50-30 100 0t100 0 100 0 100 0v120H0z' fill-opacity='.10'/%3E%3Cpath d='M-50 92q50-28 100 0t100 0 100 0 100 0 100 0v78H-50z' fill-opacity='.14'/%3E%3Cpath d='M0 132q50-24 100 0t100 0 100 0 100 0v38H0z' fill-opacity='.20'/%3E%3C/g%3E%3C/svg%3E") 0 100%/100% 170px no-repeat,
+ radial-gradient(70% 36% at 88% 0%,rgba(236,186,110,.42),rgba(236,186,110,0) 72%),
+ linear-gradient(180deg,rgba(247,241,230,0) 0%,rgba(214,231,226,.35) 45%,rgba(160,203,199,.72) 100%),
+ #f7f1e6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Crect width='80' height='40' fill='%23f7f1e6'/%3E%3Cg fill='%23f7f1e6' stroke='%23a8843f' stroke-opacity='.46' stroke-width='1.2'%3E%3Ccircle cx='40' cy='0' r='39'/%3E%3Ccircle cx='40' cy='0' r='29'/%3E%3Ccircle cx='40' cy='0' r='19'/%3E%3Ccircle cx='40' cy='0' r='9'/%3E%3Ccircle cx='0' cy='20' r='39'/%3E%3Ccircle cx='0' cy='20' r='29'/%3E%3Ccircle cx='0' cy='20' r='19'/%3E%3Ccircle cx='0' cy='20' r='9'/%3E%3Ccircle cx='80' cy='20' r='39'/%3E%3Ccircle cx='80' cy='20' r='29'/%3E%3Ccircle cx='80' cy='20' r='19'/%3E%3Ccircle cx='80' cy='20' r='9'/%3E%3Ccircle cx='40' cy='40' r='39'/%3E%3Ccircle cx='40' cy='40' r='29'/%3E%3Ccircle cx='40' cy='40' r='19'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Ccircle cx='0' cy='60' r='39'/%3E%3Ccircle cx='0' cy='60' r='29'/%3E%3Ccircle cx='0' cy='60' r='19'/%3E%3Ccircle cx='0' cy='60' r='9'/%3E%3Ccircle cx='80' cy='60' r='39'/%3E%3Ccircle cx='80' cy='60' r='29'/%3E%3Ccircle cx='80' cy='60' r='19'/%3E%3Ccircle cx='80' cy='60' r='9'/%3E%3C/g%3E%3C/svg%3E") 0 0/88px auto}
+html body .kt-hello,html body .kt-lead,html body main .kt-block>h2,html body .kt-need,html body .kt-link{text-shadow:0 0 2px #f7f1e6,0 0 7px #f7f1e6,0 0 12px #f7f1e6}
+/* 上の帯: 線をやめて、背景にとけこませる。ボタンは白い丸い札に */
+html body header{background:linear-gradient(180deg,rgba(247,241,230,.94),rgba(247,241,230,.72))!important;border-bottom:0!important;box-shadow:none!important;padding:0 12px 0 14px!important}
+html body header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(176,142,79,0),rgba(176,142,79,.5),rgba(176,142,79,0));pointer-events:none}
+html body header .brand,html body header.is-onboard .brand{flex:0 1 172px!important;max-width:172px!important}
+html body header .brand .brand-logo{width:100%!important;max-width:172px!important;height:auto;display:block}
+html body header .headerActions{gap:8px!important}
+html body header .headerActions .notification-bell,html body header .headerActions .boarding-entry{flex-direction:row!important;gap:6px!important;width:auto!important;min-width:46px!important;height:46px!important;min-height:46px!important;padding:0 14px 0 12px!important;border:1px solid var(--kt-hair)!important;border-radius:999px!important;background:#fff!important;color:var(--kt-green-d)!important;box-shadow:0 1px 2px rgba(60,45,30,.06),0 4px 12px rgba(60,45,30,.07)!important}
+html body header .headerActions .boarding-entry{border:0!important;background:linear-gradient(180deg,#27767a,#1b5a5e)!important;color:#fff!important}
+html body header .headerActions .notification-bell svg,html body header .headerActions .boarding-entry svg{width:22px!important;height:22px!important}
+html body header .headerActions button>span:not(.notification-badge){font-size:14px!important;font-weight:700!important;letter-spacing:.04em}
+html body header .headerActions .notification-badge{top:-5px!important;right:-3px!important;border:2px solid #f7f1e6!important}
+html body header.is-onboard .headerActions .bell-caption{display:none!important}
+html body header.is-onboard .headerActions .notification-bell{padding:0!important;width:46px!important;justify-content:center}
+@media(max-width:360px){html body header .headerActions .bell-caption{display:none!important}html body header .headerActions .notification-bell{padding:0!important;width:46px!important;justify-content:center}html body header .brand,html body header.is-onboard .brand{flex-basis:140px!important}}
+/* あいさつ: 上に小さく日付、下に大きく */
+html body .kt-hello{display:grid;gap:2px;font-size:21px;line-height:1.5}
+html body .kt-hello small{font-family:var(--ya-font);font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--kt-gold)}
+/* 下のメニュー: えらんでいる所は、濃い緑でぬる */
+html body nav#nav{padding:6px!important;border-radius:28px!important}
+html body nav#nav button{border-radius:22px!important;color:#56605e!important}
+html body nav#nav button.active{background:linear-gradient(180deg,#27767a,#1b5a5e)!important;color:#fff!important;box-shadow:0 4px 10px rgba(22,74,77,.28)}
+html body nav#nav button.active .navicon{color:#fff!important}
+/* 主ボタンは、まるい形に */
+html body .kt-go{border-radius:999px!important}
+html body .kt-wide{border-radius:999px!important}
+html body .kt-now,html body .kt-do,html body .kt-list,html body .kt-banner{border-radius:26px}
+html body main .kt-me>.kt-title{text-shadow:0 0 2px #f7f1e6,0 0 7px #f7f1e6,0 0 12px #f7f1e6}

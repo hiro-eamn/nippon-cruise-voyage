@@ -68,8 +68,9 @@ function ktSenryu(){
  return `<section class="kt-senryu" aria-label="きょうの船旅川柳　${lines.join('　')}"><small>きょうの船旅川柳</small><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p>${(typeof senryuArt!=='undefined'&&senryuArt[i])||''}</section>`
 }
 function ktHome(){
- return `<div class="kt-page kt-home">${ktSampleBar()}<p class="kt-hello">${esc(data.name)}さん、${greetingWord()}</p>${ktNowCard()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2><div class="kt-list">${ktOtherRows()}</div></section>${ktTogether()}${ktSenryu()}</div>`
+ return `<div class="kt-page kt-home">${ktSampleBar()}<p class="kt-hello">${ktSceneNow()?'':`<small>${ktToday()}</small>`}<span>${esc(data.name)}さん、${greetingWord()}</span></p>${ktNowCard()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2><div class="kt-list">${ktOtherRows()}</div></section>${ktTogether()}${ktSenryu()}</div>`
 }
+function ktToday(){const d=new Date();return `${d.getMonth()+1}月${d.getDate()}日 ${'日月火水木金土'[d.getDay()]}曜日`}
 home=ktHome;
 
 /* 「画面を試す」: 3つの場面を写真でえらぶ。見本のあいだは「いま」の上に、もどすボタンを出す */
@@ -151,5 +152,7 @@ render=function(){
 };
 /* はじめて開いたときの4枚の案内は自動では出さない (開いたらすぐ「いま、すること」が見えるように)。
    案内は「わたし」→「使い方を見る」からいつでも見られる。 */
+/* 上の帯のロゴ: 丸い印 + 濃い色の文字 (かんたん版だけ) */
+{const b=document.querySelector('header .brand');if(b)b.innerHTML=`<svg class="brand-logo" viewBox="0 0 296 64" role="img" aria-label="NIPPON CRUISE ニッポンクルーズ"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#b08e4f" stroke-opacity=".55" stroke-width="1.5"/><circle cx="32" cy="23" r="10" fill="#b63735"/><path d="M14 37h36l-7 10H21z" fill="#1f6266"/><path d="M15 53q4.25-4 8.5 0t8.5 0 8.5 0 8.5 0" fill="none" stroke="#b08e4f" stroke-width="2.4" stroke-linecap="round"/><text x="76" y="40" font-family="Georgia,'Times New Roman',serif" font-size="21" letter-spacing="2" fill="#1c3b3d">NIPPON CRUISE</text></svg>`}
 if(document.querySelector('#modal .voyage-onboarding'))closeModal();
 render();
