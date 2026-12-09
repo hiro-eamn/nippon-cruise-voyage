@@ -468,3 +468,19 @@ html body .kt-kicker span{white-space:nowrap}
 @media(max-height:760px){html body .kt-page .kt-now-photo{height:156px}html body .kt-page .kt-now::before{height:188px}html body .kt-page .kt-hero.is-small .kt-now-photo{height:124px}html body .kt-page .kt-hero.is-small::before{height:156px}html body .kt-hero-body{margin-top:12px;gap:4px}}
 html body dialog#dialog{background:linear-gradient(180deg,#e9f7f2 0,#fff 110px)!important;border:0!important}
 html body dialog#dialog::backdrop{background:rgba(27,60,56,.42)}
+/* kt-14: 案内の窓の中も同じ色に / 緑のボタンを1種類に / 写真がゆっくり動く */
+html body #modal .publication-note{background:#fdf5d8!important}
+html body #modal .profile-preview{background:#eef8f5!important}
+html body #modal .my-friend-pass{background:#f1faf7!important;border-color:#cfe6df!important}
+html body #modal .encounter-avatar{background:#d9f1ea!important}
+html body #modal .repeat-offer{background:#fde6e0!important}
+html body #modal .guide-stage{background:#d9f1ea!important;color:#1b5e58!important}
+html body #modal input:not([type=checkbox]):not([type=radio]):not([type=file]),html body #modal textarea,html body #modal select,html body main input:not([type=checkbox]):not([type=radio]):not([type=file]),html body main textarea,html body main select{border-color:#c9dcd7!important;border-radius:16px}
+html body #modal input:focus,html body #modal textarea:focus,html body #modal select:focus,html body main input:focus,html body main textarea:focus{outline:3px solid rgba(127,205,187,.55)!important;outline-offset:1px;border-color:#23766f!important}
+html body button.primary{background:linear-gradient(180deg,#2a8a80,#1f6f68)!important;border:0!important;box-shadow:0 6px 14px rgba(35,118,111,.26),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body button.primary:active{transform:scale(.98)}
+html body button:focus-visible,html body a:focus-visible{outline:3px solid rgba(35,118,111,.55);outline-offset:2px}
+html body .kt-page .kt-now-photo::after{content:"";position:absolute;inset:0;background:inherit;-webkit-mask:none;mask:none;animation:kt-drift 22s ease-in-out infinite alternate;transform-origin:60% 50%}
+@keyframes kt-drift{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){html body .kt-page .kt-now-photo::after{animation:none}}
+html body .kt-page .kt-now-photo::after{height:auto;width:auto}
