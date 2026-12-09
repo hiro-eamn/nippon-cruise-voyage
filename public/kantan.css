@@ -340,3 +340,83 @@ html body .kt-go{border-radius:999px!important}
 html body .kt-wide{border-radius:999px!important}
 html body .kt-now,html body .kt-do,html body .kt-list,html body .kt-banner{border-radius:26px}
 html body main .kt-me>.kt-title{text-shadow:0 0 2px #f7f1e6,0 0 7px #f7f1e6,0 0 12px #f7f1e6}
+
+/* ---------- kt-11: 明るい淡い色・波の形の写真 (いただいた見本の方向) ---------- */
+:root{--kt-green:#23766f;--kt-green-d:#1b5e58;--kt-mint:#d9f1ea;--kt-coral:#e2705f;--kt-gold:#a2573f;--kt-line:#e3ecea;--kt-cream:#fdeee9;--kt-hair:rgba(40,90,85,.12);--kt-shadow:0 1px 2px rgba(40,80,75,.05),0 10px 26px rgba(40,80,75,.09)}
+html{background:#fbfdfc}
+html body::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v70q-70 60-160 20T0 150z' fill='%23cdeee4' fill-opacity='.75'/%3E%3Cpath d='M400 60v110q-60 40-130 0t-130-10q60-70 130-50t130-50z' fill='%23fbd5cd' fill-opacity='.7'/%3E%3C/svg%3E") 0 0/100% 240px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='none'%3E%3Cpath d='M0 90q80-60 170-20t230-40v190H0z' fill='%23cdeee4' fill-opacity='.8'/%3E%3Cpath d='M0 150q70-40 150-10t250-50v130H0z' fill='%23fbd5cd' fill-opacity='.75'/%3E%3C/svg%3E") 0 100%/100% 220px no-repeat,linear-gradient(180deg,#f4fbf8 0%,#fff 45%,#fff6f3 100%)}
+html body .kt-hello,html body .kt-lead,html body main .kt-block>h2,html body .kt-need,html body .kt-link,html body main .kt-me>.kt-title{text-shadow:0 0 2px #fff,0 0 8px #fff}
+/* 上の帯: ロゴをまん中に。ボタンは白い丸 */
+html body header{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.62))!important}
+html body header::after{background:linear-gradient(90deg,rgba(127,205,187,0),rgba(127,205,187,.6),rgba(243,160,145,.6),rgba(243,160,145,0))}
+html body header .brand,html body header.is-onboard .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none!important;width:158px!important;max-width:158px!important;margin:0!important}
+html body header .brand .brand-logo{max-width:158px!important}
+html body header .headerActions{flex:1 1 auto!important;justify-content:space-between}
+html body header .headerActions .notification-bell{margin-left:auto!important;padding:0!important;width:48px!important;height:48px!important;justify-content:center}
+html body header .headerActions .bell-caption{display:none!important}
+html body header .headerActions .boarding-entry{background:linear-gradient(180deg,#2a8a80,#1f6f68)!important;padding:0 12px 0 10px!important}
+@media(max-width:400px){html body header .headerActions .boarding-entry span{display:none!important}html body header .headerActions .boarding-entry{padding:0!important;width:48px!important;justify-content:center}}
+/* いちばん上: 波の形に切った大きな写真 + まん中にそろえた文字 */
+html body .kt-page .kt-now{padding:0;border:0!important;border-radius:0;background:none;box-shadow:none!important;overflow:visible;text-align:center}
+html body .kt-page .kt-now-photo{width:100vw;height:236px;margin:-14px 0 0 calc(50% - 50vw);background-color:#cfe6e2;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 9C18 0 34 15 55 9S86 0 100 7V88C80 100 62 83 42 91S12 100 0 89Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 9C18 0 34 15 55 9S86 0 100 7V88C80 100 62 83 42 91S12 100 0 89Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+html body .kt-page .kt-now-photo::before,html body .kt-page .kt-now-photo::after{content:none}
+html body .kt-hero-body{display:grid;justify-items:center;gap:6px;margin-top:8px}
+html body .kt-hero-body>*{margin:0}
+html body .kt-kicker{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;letter-spacing:.12em;color:#4a5856}
+html body .kt-kicker::before,html body .kt-kicker::after{content:"";width:26px;height:1.5px;background:#9fc9c0;margin:0 4px}
+html body .kt-kicker .kt-ic{width:24px;height:24px;color:var(--kt-green)}
+html body main .kt-place{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:0;font-family:var(--ya-font);font-size:42px;line-height:1.25;font-weight:700;letter-spacing:.12em;color:#2f3a3a!important}
+html body main .kt-place .kt-ic{align-self:center;width:30px;height:30px;color:var(--kt-coral)}
+html body main .kt-hero.is-count .kt-place{font-size:56px;letter-spacing:.02em}
+html body main .kt-hero.is-count .kt-place span{font-size:19px;letter-spacing:.08em;color:#4a5856}
+html body main .kt-hero.is-text .kt-place{font-size:32px}
+html body .kt-pill{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:6px;padding:6px 16px;border-radius:999px;background:linear-gradient(90deg,#fde6e0,#fbd6cd);color:#3a3f3e;font-size:16px;font-weight:700;letter-spacing:.06em;box-shadow:0 6px 16px rgba(226,112,95,.16)}
+html body .kt-pill b{font-size:28px;line-height:1.2;letter-spacing:.02em;color:#2f3a3a}
+html body .kt-pill .kt-ic{width:26px;height:26px;color:#8a4a3d}
+html body .kt-hero.is-count .kt-pill{background:linear-gradient(90deg,#dcf3ec,#c9ebe1);box-shadow:0 6px 16px rgba(35,118,111,.14)}
+html body .kt-hero.is-count .kt-pill b{font-size:22px}
+html body .kt-hero.is-count .kt-pill .kt-ic{color:var(--kt-green-d)}
+html body .kt-hero-note{font-size:16px;line-height:1.6;font-weight:700;color:#8a4a3d}
+html body .kt-hero.is-text .kt-hero-note{font-weight:500;color:var(--kt-sub)}
+/* 2つの大きな入口 */
+html body .kt-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html body .kt-tiles button{display:grid;justify-items:center;align-content:center;gap:10px;min-height:124px;margin:0;padding:14px 8px;border:0!important;border-radius:26px!important;color:#2f3a3a!important;font-size:18px;font-weight:700;letter-spacing:.04em;box-shadow:0 8px 18px rgba(40,80,75,.1)!important;transition:transform .12s ease}
+html body .kt-tiles button:active{transform:scale(.97)}
+html body .kt-tiles .is-mint{background:linear-gradient(160deg,#d8f2ea,#bfe7dc)!important}
+html body .kt-tiles .is-coral{background:linear-gradient(160deg,#fde3dc,#fbcdc3)!important}
+html body .kt-tiles button>.kt-ic{width:42px;height:42px;stroke-width:1.4}
+html body .kt-tiles button span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+html body .kt-tiles button span .kt-ic{width:18px;height:18px}
+@media(max-width:350px){html body .kt-tiles button{font-size:16px}html body main .kt-place{font-size:36px}html body main .kt-hero.is-count .kt-place{font-size:48px}html body .kt-pill{gap:6px;padding:6px 10px}}
+@media(min-width:761px){html body .kt-page .kt-now-photo{width:auto;margin:0}}
+/* 札・ボタン・見出しを、明るい色とやわらかい丸みに */
+html body .kt-do{border:0;border-radius:28px;box-shadow:0 1px 2px rgba(35,118,111,.06),0 14px 32px rgba(35,118,111,.14)}
+html body .kt-do .kt-do-label{background:linear-gradient(90deg,#d9f1ea,#eefaf6);border-bottom:0}
+html body main .kt-do h2,html body main .kt-block>h2,html body main .kt-title,html body .kt-now-main strong{font-family:var(--ya-font);font-weight:700}
+html body main .kt-do h2{font-size:23px;letter-spacing:.04em}
+html body main .kt-block>h2::before{width:30px;height:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 14' fill='none' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M2 6q6-6 12-1t12-3' stroke='%237fcdbb'/%3E%3Cpath d='M8 11q5-4 10-1t9-3' stroke='%23f3a091'/%3E%3C/svg%3E")}
+html body main .kt-block>h2::after{background:linear-gradient(90deg,rgba(127,205,187,.7),rgba(127,205,187,0))}
+html body .kt-go,html body nav#nav button.active .navicon{background:linear-gradient(180deg,#2a8a80,#1f6f68)!important}
+html body .kt-go{box-shadow:0 8px 18px rgba(35,118,111,.3),inset 0 1px 0 rgba(255,255,255,.25)!important}
+html body .kt-row>i:not(.is-photo){background:linear-gradient(160deg,#e3f5ef,#cdebe2)}
+html body .kt-list .kt-row+.kt-row::before{background:rgba(40,90,85,.1)}
+html body .kt-list .kt-row:active,html body .kt-spots button:active,html body .kt-snaps button:active{background:#eef8f5!important}
+html body .kt-wide,html body .kt-sub{border-color:#bfdcd5!important}
+html body .kt-sample{border:0;background:#fdf1cf}
+html body .kt-seg{background:#e9f3f0}
+html body .kt-quiet{background:rgba(255,255,255,.8)}
+html body .kt-senryu{background:#fff}
+/* 下のメニュー: えらんでいる所は、絵を緑の丸でかこむ */
+html body nav#nav{background:rgba(255,255,255,.92)!important;border:1px solid var(--kt-hair)!important;box-shadow:0 10px 28px rgba(40,80,75,.16)!important}
+html body nav#nav button{min-height:70px}
+html body nav#nav button.active{background:none!important;box-shadow:none;color:var(--kt-green-d)!important}
+html body nav#nav .navicon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+html body nav#nav button.active .navicon{color:#fff!important;box-shadow:0 4px 10px rgba(35,118,111,.3)}
+html body main .kt-place,html body main .kt-do h2,html body main .kt-block>h2,html body main .kt-title{font-family:var(--ya-font)!important;font-weight:700!important}
+html body .kt-page .kt-now-photo{height:204px}
+html body header .brand,html body header.is-onboard .brand{width:132px!important;max-width:132px!important}
+html body header .headerActions .boarding-entry{gap:4px!important;padding:0 10px 0 8px!important}
+@media(max-width:384px){html body header .headerActions .boarding-entry span{display:none!important}html body header .headerActions .boarding-entry{padding:0!important;width:48px!important;justify-content:center}}
+@media(min-width:385px) and (max-width:400px){html body header .headerActions .boarding-entry span{display:block!important}html body header .headerActions .boarding-entry{width:auto!important;padding:0 10px 0 8px!important}}
+html body header .brand,html body header.is-onboard .brand{width:152px!important;max-width:152px!important}
+@media(max-width:440px){html body header .headerActions .boarding-entry span{display:none!important}html body header .headerActions .boarding-entry{padding:0!important;width:48px!important;height:48px!important;justify-content:center}}

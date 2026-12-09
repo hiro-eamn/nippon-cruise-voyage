@@ -19,6 +19,7 @@ const ktIcons={
  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
  qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/>',
+ map:'<path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/>',
  arrow:'<path d="m9 5 7 7-7 7"/>',
  back:'<path d="m15 5-7 7 7 7"/>'
 };
@@ -31,20 +32,20 @@ function ktRow(ic,name,sub,act){return `<button class="kt-row" onclick="${act}">
 
 /* ---------- いま ---------- */
 const ktPrep=['パスポートなど、本人確認の書類を用意する','乗船の書類を用意する','集合する場所と時間を確かめる','お薬と手荷物を用意する'];
-const ktNowPhoto=(src,ic,label)=>`<div class="kt-now-photo" style="background-image:url('${src}')" role="img" aria-label="旅の写真"><p class="kt-now-place">${ktIcon(ic)}${label}</p></div>`;
+const ktHero=(src,kicker,place,extra,cls)=>`<section class="kt-now kt-hero ${cls||''}" aria-label="いまの状況"><div class="kt-now-photo" style="background-image:url('${src}')" role="img" aria-label="旅の写真"></div><div class="kt-hero-body"><p class="kt-kicker">${kicker}</p><h1 class="kt-place">${place}</h1>${extra||''}</div></section>`;
 const ktSpots=[['h-market','函館朝市','海の幸'],['h-kanemori','赤レンガ倉庫','おみやげ'],['h-goryokaku','五稜郭公園','星形のお堀']];
 const ktNeedLogin=()=>!appAccount&&!accountLoading?'<p class="kt-need">押すと、ログインの案内が出ます。</p>':'';
 function ktNowCard(){
- if(onboard())return `<section class="kt-now is-port" aria-label="いまの状況">${ktNowPhoto('assets/ports/h-kanemori.webp','pin','4日目 ・ 函館に停泊中')}<div class="kt-now-main"><div><small>船に戻る時刻</small><strong>17:00</strong></div><em>あと<br>2時間30分</em></div></section>`;
- if(after())return `<section class="kt-now" aria-label="いまの状況">${ktNowPhoto('assets/voyage-couple.webp','ship','日本一周 10日間の旅')}<div class="kt-now-main is-text"><div><small>10日間の旅、おつかれさまでした</small><strong>おかえりなさい</strong></div></div></section>`;
+ if(onboard())return ktHero('assets/ports/h-kanemori.webp',`${ktIcon('ship')}<span>船旅4日目</span>`,`${ktIcon('pin')}函館`,`<p class="kt-pill">${ktIcon('ship')}<span>船に戻る時間</span><b>17:00</b></p><p class="kt-hero-note">あと 2時間30分</p>`,'is-port');
+ if(after())return ktHero('assets/voyage-couple.webp',`${ktIcon('ship')}<span>日本一周 10日間の旅</span>`,'おかえりなさい','<p class="kt-hero-note">10日間の旅、おつかれさまでした。</p>','is-text');
  const days=data.status===6?3:sampleCountdownDays();
- return `<section class="kt-now" aria-label="いまの状況">${ktNowPhoto('assets/voyage-hero.webp','ship','日本一周 10日間の旅')}<div class="kt-now-main"><div><small>出港まで</small><strong><span>あと</span>${days}<span>日</span></strong></div><em>${esc(sampleDepartureLabel())}<br>横浜から</em></div></section>`
+ return ktHero('assets/voyage-hero.webp',`${ktIcon('ship')}<span>日本一周 10日間の旅</span>`,`<span>出港まで あと</span>${days}<span>日</span>`,`<p class="kt-pill">${ktIcon('ship')}<span>出港</span><b>${esc(sampleDepartureLabel())}</b><span>横浜から</span></p>`,'is-count')
 }
 function ktDoCard(){
  const head='<p class="kt-do-label"><i></i>いま、すること</p>';
- if(onboard())return `<section class="kt-do" aria-label="いま、すること">${head}<h2>函館の街を歩く</h2><p>写真を押すと、地図がひらきます。</p>
+ if(onboard())return `<div class="kt-tiles"><button class="is-mint" onclick="ktMap()">${ktIcon('map')}<span>寄港地の地図${ktIcon('arrow')}</span></button><button class="is-coral" onclick="go('shipMap')">${ktIcon('ship')}<span>船の中の地図${ktIcon('arrow')}</span></button></div>
+ <section class="kt-do" aria-label="いま、すること">${head}<h2>函館の街を歩く</h2><p>写真を押すと、地図がひらきます。</p>
  <div class="kt-spots">${ktSpots.map(([id,n,sub])=>`<button onclick="ktMap('spot:${id}')"><span style="background-image:url('assets/ports/${id}.webp')"></span><b>${n}</b><small>${sub}</small></button>`).join('')}</div>
- <button class="kt-go" onclick="ktMap()">${ktIcon('pin')}<span>地図をひらく</span></button>
  <div class="kt-pair"><button class="kt-sub" onclick="ktMap('bus')">${ktIcon('bus')}<span>近くの<br>バス停へ</span></button><button class="kt-sub" onclick="ktMap('ship')">${ktIcon('ship')}<span>船へ<br>帰る道</span></button></div><p class="kt-fine">時刻や場所は見本です。</p></section>`;
  if(after())return `<section class="kt-do" aria-label="いま、すること">${head}<h2>旅の写真を、1枚のせる</h2><p>ひとことを添えると、同じ船に乗ったみなさんに届きます。</p><button class="kt-go" onclick="newPost()">${ktIcon('camera')}<span>写真をのせる</span></button>${ktNeedLogin()}</section>`;
  const next=ktPrep.findIndex((_,i)=>!data.checks.includes(i)),done=data.checks.length;
@@ -54,7 +55,7 @@ function ktDoCard(){
 }
 function ktOtherRows(){
  const bookings=(data.tourBookings||[]).length,help=ktRow('chat','こまったら相談する','日本語でお手伝いします',"go('support')");
- if(onboard())return ktRow('cal','今日の予定を見る','食事や催しの時間',"planDay=4;go('plan')")+ktRow('ship','船の中の地図','レストランやラウンジの場所',"go('shipMap')")+help;
+ if(onboard())return ktRow('cal','今日の予定を見る','食事や催しの時間',"planDay=4;go('plan')")+help;
  if(after())return ktRow('stamp','スタンプ帳を見る','訪れた港と、旅とも',"go('stamp')")+ktRow('assets/voyage-hero.webp','次の船旅をさがす','コースを見る',"courses()")+help;
  return ktRow('assets/ports/y-yamashita.webp','旅の予定を見る','10日間の流れ',"go('plan')")+ktRow('assets/ports/h-goryokaku.webp','寄港地のツアーをえらぶ',bookings?`お申し込み済み ${bookings}件`:'港での観光',"go('tours')")+help
 }
@@ -68,7 +69,7 @@ function ktSenryu(){
  return `<section class="kt-senryu" aria-label="きょうの船旅川柳　${lines.join('　')}"><small>きょうの船旅川柳</small><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p>${(typeof senryuArt!=='undefined'&&senryuArt[i])||''}</section>`
 }
 function ktHome(){
- return `<div class="kt-page kt-home">${ktSampleBar()}<p class="kt-hello">${ktSceneNow()?'':`<small>${ktToday()}</small>`}<span>${esc(data.name)}さん、${greetingWord()}</span></p>${ktNowCard()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2><div class="kt-list">${ktOtherRows()}</div></section>${ktTogether()}${ktSenryu()}</div>`
+ return `<div class="kt-page kt-home">${ktSampleBar()}${ktNowCard()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2><div class="kt-list">${ktOtherRows()}</div></section>${ktTogether()}${ktSenryu()}</div>`
 }
 function ktToday(){const d=new Date();return `${d.getMonth()+1}月${d.getDate()}日 ${'日月火水木金土'[d.getDay()]}曜日`}
 home=ktHome;
@@ -153,6 +154,6 @@ render=function(){
 /* はじめて開いたときの4枚の案内は自動では出さない (開いたらすぐ「いま、すること」が見えるように)。
    案内は「わたし」→「使い方を見る」からいつでも見られる。 */
 /* 上の帯のロゴ: 丸い印 + 濃い色の文字 (かんたん版だけ) */
-{const b=document.querySelector('header .brand');if(b)b.innerHTML=`<svg class="brand-logo" viewBox="0 0 296 64" role="img" aria-label="NIPPON CRUISE ニッポンクルーズ"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#b08e4f" stroke-opacity=".55" stroke-width="1.5"/><circle cx="32" cy="23" r="10" fill="#b63735"/><path d="M14 37h36l-7 10H21z" fill="#1f6266"/><path d="M15 53q4.25-4 8.5 0t8.5 0 8.5 0 8.5 0" fill="none" stroke="#b08e4f" stroke-width="2.4" stroke-linecap="round"/><text x="76" y="40" font-family="Georgia,'Times New Roman',serif" font-size="21" letter-spacing="2" fill="#1c3b3d">NIPPON CRUISE</text></svg>`}
+{const b=document.querySelector('header .brand');if(b)b.innerHTML=`<svg class="brand-logo" viewBox="0 0 220 56" role="img" aria-label="NIPPON CRUISE ニッポンクルーズ"><path d="M78 15q16-11 32-3t32-5" fill="none" stroke="#7fcdbb" stroke-width="3.4" stroke-linecap="round"/><path d="M96 20q13-6 25-1t22-5" fill="none" stroke="#f3a091" stroke-width="3.4" stroke-linecap="round"/><text x="110" y="45" text-anchor="middle" font-family="'Helvetica Neue',Arial,sans-serif" font-size="16.5" letter-spacing="5" fill="#2f3a3a">NIPPON CRUISE</text></svg>`}
 if(document.querySelector('#modal .voyage-onboarding'))closeModal();
 render();
