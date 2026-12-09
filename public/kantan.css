@@ -490,3 +490,7 @@ html body .kt-do-label em{margin-left:auto;max-width:46%;overflow:hidden;text-ov
 /* kt-16: 文字の読みやすさ (緑を少し濃く)、押したときの灰色の影を消す */
 html body button,html body a{-webkit-tap-highlight-color:transparent}
 html body .kt-row>i.is-qr{background:linear-gradient(160deg,#fde3dc,#fbcdc3);color:#8a4a3d}
+/* kt-17: 地図まわりの緑のボタンも同じ濃淡に / 英字の表記をやめる */
+html body main button.primary,html body #modal button.primary,html body .gmap #port-nearest-button.gm-cta,html body main .gm-chip.chip-all[aria-pressed="true"],html body main .gm-chip.chip-all.is-on{background:linear-gradient(180deg,#257f77,#1b655f)!important}
+html body main [class*="-place-detail"]>.tiny-kicker{font-size:0!important}
+html body main [class*="-place-detail"]>.tiny-kicker::before{content:"えらんだ場所";font-size:14px;letter-spacing:.12em}
