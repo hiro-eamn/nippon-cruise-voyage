@@ -484,3 +484,6 @@ html body .kt-page .kt-now-photo::after{content:"";position:absolute;inset:0;bac
 @keyframes kt-drift{from{transform:scale(1)}to{transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){html body .kt-page .kt-now-photo::after{animation:none}}
 html body .kt-page .kt-now-photo::after{height:auto;width:auto}
+html body .kt-do-label em{margin-left:auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-size:14px;font-weight:700;letter-spacing:.04em;color:#566462}
+@media(min-width:761px){html body header{position:sticky}html body header .brand,html body header.is-onboard .brand{left:50%!important;right:auto!important}}
+@media(min-width:761px){html body header .brand,html body header.is-onboard .brand{grid-area:1/1/-1/-1!important}}

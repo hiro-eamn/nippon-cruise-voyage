@@ -42,7 +42,7 @@ function ktNowCard(){
  return ktHero('assets/voyage-hero.webp',`${ktIcon('ship')}<span>日本一周 10日間の旅</span>`,`<span>出港まで あと</span>${days}<span>日</span>`,`<p class="kt-pill">${ktIcon('ship')}<span>出港</span><b>${esc(sampleDepartureLabel())}</b><span>横浜から</span></p>`,'is-count')
 }
 function ktDoCard(){
- const head='<p class="kt-do-label"><i></i>いま、すること</p>';
+ const head=`<p class="kt-do-label"><i></i>いま、すること${appAccount&&data.name?`<em>${esc(data.name)}さん</em>`:''}</p>`;
  if(onboard())return `<div class="kt-tiles"><button class="is-mint" onclick="ktMap()">${ktIcon('map')}<span>寄港地の地図${ktIcon('arrow')}</span></button><button class="is-coral" onclick="go('shipMap')">${ktIcon('ship')}<span>船の中の地図${ktIcon('arrow')}</span></button></div>
  <section class="kt-do" aria-label="いま、すること">${head}<h2>函館の街を歩く</h2><p>写真を押すと、地図がひらきます。</p>
  <div class="kt-spots">${ktSpots.map(([id,n,sub])=>`<button onclick="ktMap('spot:${id}')"><span style="background-image:url('assets/ports/${id}.webp')"></span><b>${n}</b><small>${sub}</small></button>`).join('')}</div>
