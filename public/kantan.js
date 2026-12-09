@@ -96,12 +96,86 @@ function ktMapRun(n){
 
 /* 地図の画面: 港の名前を見出しにし、下に「バス停へ」「船へ帰る」の2つを並べる */
 function ktShipRoute(){const p=portMapCurrent();if(p)startPortRoute({locate:true,destination:p.port})}
+const ktShipTime='17:00';
 function ktMapTidy(){
- const p=portMapState.guide?portMapCurrent():null,h=document.querySelector('.gm-head h1');
- if(h&&p)h.textContent=p.name+'の地図';
+ const p=portMapState.guide?portMapCurrent():null,head=document.querySelector('.gm-head'),frame=gmFrame();
+ if(head&&p&&!head.dataset.kt){head.dataset.kt='1';head.innerHTML=`<h1>寄港地の地図</h1><p class="kt-map-place">${ktIcon('pin')}<b>${esc(p.name)}</b></p><p class="kt-pill">${ktIcon('ship')}<span>船に戻る時間</span><b>${ktShipTime}</b></p>`}
+ /* 種類をえらぶボタンは、地図の上ではなく、地図のすぐ上にならべる */
+ const chips=frame?.querySelector('.gm-chips');if(chips)frame.before(chips);
  const bus=document.getElementById('port-nearest-button');
- if(bus&&!document.getElementById('kt-ship-cta'))bus.insertAdjacentHTML('afterend',`<button id="kt-ship-cta" class="gm-cta" onclick="ktShipRoute()">${ktIcon('ship')}<span>船へ帰る</span></button>`)
+ if(bus&&!document.getElementById('kt-ship-cta'))bus.insertAdjacentHTML('afterend',`<button id="kt-ship-cta" class="gm-cta" onclick="ktShipRoute()">${ktIcon('ship')}<span>船に戻る</span></button>`)
 }
+
+/* ---------- 地図の見た目 (kt-18): 淡い色の地図・名前つきの札・案内の表示 ---------- */
+const ktBaseMapStyle=gmMapStyle;
+gmMapStyle=function(){
+ const s=ktBaseMapStyle(),c={bg:'#fbfaf4','lu-res':'#fbf9f2','lu-com':'#fdf6ee','lu-ind':'#f3f3ec','lu-school':'#fbf5dd','lu-hospital':'#fdeee9','lc-farm':'#eef5dc','lc-grass':'#d9f0d3','lc-wood':'#c5e8c6','lc-sand':'#f8efd3','lc-wet':'#d6efe2','lu-green':'#d3eecf',park:'#c9ebc9',water:'#bfe4f1',waterway:'#bfe4f1',aeroway:'#f0efe8','pier-area':'#fbfaf4','pier-line':'#fbfaf4',building:'#f1ede3','r-minor-c':'#e6eae3','r-mid-c':'#e0e6df','r-big-c':'#f1dfb4','r-top-c':'#f3cfae','r-minor':'#ffffff','r-mid':'#ffffff','r-big':'#fff6d9','r-top':'#ffe9cf',path:'#d5ddd2','rail-c':'#c3cbc8',rail:'#ffffff',ferry:'#8fc8dc'};
+ const text={'l-water':['#4a93ad','#dff2f8'],'l-green':['#3f8a5c','#eef9ec'],'l-city':['#3f4f4c','#ffffff']};
+ s.layers.forEach(l=>{
+  const v=c[l.id];
+  if(l.type==='symbol'){const t=text[l.id]||['#5d6d6a','#ffffff'];l.paint['text-color']=t[0];l.paint['text-halo-color']=t[1]}
+  else if(!v)return;
+  else if(l.type==='background')l.paint['background-color']=v;
+  else if(l.type==='fill'){l.paint['fill-color']=v;if(l.id==='building')l.paint['fill-outline-color']='#e2dccf'}
+  else if(l.type==='line')l.paint['line-color']=v
+ });
+ return s
+};
+/* 場所のしるし: 白い札に、色の丸と名前 */
+portMarkerIcon=function(point,kind){
+ const sym=portCategories[kind].symbol;
+ if(kind==='bus'){const on=point.id===portMapState.gmStopId||point.id===portMapState.gmGoalId;return L.divIcon({className:'port-marker',iconSize:[44,44],iconAnchor:[22,22],html:`<span class="kt-stop${on?' is-selected':''}">${sym}</span>`})}
+ const benefit=kind!=='port'&&portBenefit(point),on=point.id&&(point.id===portMapState.selectedId||point.id===portMapState.gmGoalId);
+ const name=kind==='port'?portMapCurrent().name+'港':point.name;
+ return L.divIcon({className:'port-marker',iconSize:[0,0],iconAnchor:[0,0],html:`<span class="kt-pin kind-${kind}${on?' is-selected':''}"><i>${sym}</i><b>${esc(name)}</b>${benefit?`<small>${benefit.demo?'特典例':'特典'}</small>`:''}</span>`})
+};
+/* 札どうしが重なるときは、あとの札を丸だけにする */
+gmDeclutter=function(){
+ const f=gmFrame();if(!f)return;
+ requestAnimationFrame(()=>{
+  const fr=f.getBoundingClientRect(),rank=p=>p.classList.contains('is-selected')?0:p.classList.contains('kind-port')?1:2,placed=[...f.querySelectorAll('.leaflet-tooltip.gm-label-me,.gm-fab-locate')].map(n=>n.getBoundingClientRect()).filter(r=>r.width);
+  const pins=[...f.querySelectorAll('.kt-pin')];pins.forEach(p=>p.classList.remove('is-mini','is-left'));
+  const dots=new Map(pins.map(p=>[p,p.querySelector('i').getBoundingClientRect()]));
+  const bad=(r,me)=>r.left<fr.left+4||r.right>fr.right-4||[...placed,...pins.filter(p=>p!==me).map(p=>dots.get(p))].some(q=>r.left<q.right+2&&r.right>q.left-2&&r.top<q.bottom+2&&r.bottom>q.top-2);
+  /* 名前は右へ。ぶつかるなら左へ。それでもだめなら丸だけ */
+  pins.sort((a,b)=>rank(a)-rank(b)).forEach(p=>{
+   let r=p.getBoundingClientRect();
+   if(bad(r,p)){p.classList.add('is-left');r=p.getBoundingClientRect();
+    if(bad(r,p)){p.classList.remove('is-left');p.classList.add('is-mini');r=p.getBoundingClientRect()}}
+   placed.push(r)})
+ })
+};
+/* 種類のボタンを地図の外に出したので、そのぶん場所を上に寄せて全体を見せる */
+fitPortMap=function(all=false){
+ const map=portMapState.map;if(!map)return;const p=portMapCurrent();
+ map.invalidateSize({pan:false});
+ map.fitBounds(L.latLngBounds((all===true?[p.port,...p.stops,...p.spots]:gmNearPoints(p)).map(portMapCoords)),{paddingTopLeft:[44,76],paddingBottomRight:[150,124],maxZoom:16})
+};
+/* スポットの案内: 写真を左に、説明と目安を右に */
+const ktBaseSelectSpot=selectPortSpot;
+selectPortSpot=function(id,pan=true){
+ ktBaseSelectSpot(id,false);
+ const p=portMapCurrent(),spot=p?.spots.find(s=>s.id===id),node=document.getElementById('port-selected'),top=node?.querySelector('.gm-spot');
+ if(!spot||!top)return;
+ const stop=p.stops.find(s=>s.id===spot.stopId),e=portReturnEstimate(portMapState.guide,spot,stop);
+ node.querySelector('.gm-desc-short')?.remove();
+ top.outerHTML=`<div class="kt-spot">${portPhoto(spot,'kt-spot-photo')}<div><h2><i class="kind-${spot.category}">${portCategories[spot.category].symbol}</i><span>${esc(spot.name)}</span></h2><p class="kt-spot-desc">${esc(spot.description)}</p>${e?`<p class="kt-spot-row is-mint">${gmIcon('walk')}<span>港まで 約${e.total}分</span></p>`:''}${stop?`<p class="kt-spot-row is-cream">${gmIcon('bus')}<span>近くのバス停<b>「${esc(stop.name)}」</b></span></p>`:''}</div></div>`;
+ if(pan)centerPortPoint(spot)
+};
+/* 道案内のあいだ: 着く時刻・あと何分・船に戻る時間を下にならべる */
+const ktBaseNavRender=renderPortNavigation;
+renderPortNavigation=function(){
+ ktBaseNavRender();
+ const nav=portNavigation,plan=portMapState.route,bar=document.querySelector('#port-route-result .gm-navbar');
+ if(!nav||!plan||!bar||nav.arrived)return;
+ const rest=Math.max(0,plan.route.distance-nav.traveled),min=gmWalkMinutes(rest),t=new Date(Date.now()+min*6e4);
+ bar.classList.add('kt-navbar');
+ bar.innerHTML=`<div class="kt-nav-stats"><p><span>着く時刻</span><b>${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}</b></p><p><span>あと</span><b>${min}<small>分</small></b></p><p class="is-ship"><span>${ktIcon('ship')}船に戻る時間</span><b>${ktShipTime}</b></p></div><p class="kt-nav-to">${gmMeters(rest)} ・ ${esc(plan.stop.name)}${plan.isSpot?'':'（仮のバス停）'}まで</p><button class="gm-end" onclick="stopPortNavigation(true)">案内を終わる</button>`;
+ if(nav.live&&nav.point)gmNavCenter(nav.point)
+};
+/* 案内の始めと終わりで地図の高さが変わるので、大きさを測りなおす */
+const ktBaseStopNav=stopPortNavigation;
+stopPortNavigation=function(restore=false){const was=!!portNavigation;ktBaseStopNav(restore);if(was)setTimeout(()=>{portMapState.map?.invalidateSize({pan:false});if(portMapState.routeLayer)gmFitRoute()},60)};
 
 /* ---------- みんな ---------- */
 function ktFriendIds(){return [...new Set([...encounterItems('friends').map(f=>f.id),...followIds])]}
