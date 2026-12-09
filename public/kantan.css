@@ -619,22 +619,36 @@ html body[data-kt-tab="portMap"] .gm-foot{margin:0!important;padding:6px 0 8px!i
 html body .gmap .gm-sheet .kt-spot h2{padding:0 42px 0 0!important;min-height:44px}
 html body .gmap .gm-sheet .kt-spot h2 span{word-break:auto-phrase;line-break:strict}
 
-/* ---------- kt-20: きょうのご案内 (天気と服装のひとこと) ---------- */
-html body .kt-conc{position:relative;margin:4px 0 18px;padding:16px 18px 14px;border:1px solid #d9ebe5;border-radius:24px;background:linear-gradient(180deg,#fff,#f6fcfa);box-shadow:0 6px 18px rgba(30,70,65,.07)}
-html body .kt-conc-head{display:flex;align-items:center;gap:8px;margin:0 0 8px!important;font-size:15px!important;font-weight:700;letter-spacing:.12em;color:#1f6f68!important}
-html body .kt-conc-head i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(160deg,#fde3dc,#fbcdc3);color:#8a4a3d}
-html body .kt-conc-head .kt-ic{width:21px;height:21px}
-html body .kt-conc-hi{margin:0 0 10px!important;font-size:20px!important;font-weight:700;line-height:1.5!important;color:#2f3a3a!important}
-html body .kt-conc-wx{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 14px;border-radius:18px;background:#e6f5f0}
-html body .kt-conc-wx>span{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:#d98a1f}
-html body .kt-conc-wx .kt-ic{width:30px;height:30px}
-html body .kt-conc-wx b{display:block;font-size:18px;line-height:1.4;color:#17403d}
-html body .kt-conc-wx small{display:block;margin-top:2px;font-size:15px;line-height:1.5;color:#3f4d4a}
-html body .kt-conc-say{margin:0!important;padding:0!important;list-style:none}
-html body .kt-conc-say li{margin:0 0 6px;font-size:17px;line-height:1.75;color:#2f3a3a}
-html body .kt-conc-say+.kt-conc-wx{margin-top:10px}
-html body .kt-conc-wait{margin:0!important;font-size:16px!important;color:#4a5654!important}
-html body .kt-conc-src{display:block;margin-top:4px;font-size:14px;color:#66726f}
-html body .kt-conc-wx b span,html body .kt-conc-wx small span{display:inline-block;white-space:nowrap}
-html body .kt-conc-wx small span{margin-right:12px}
-html body .kt-conc-say li,html body .kt-conc-hi{word-break:auto-phrase;line-break:strict}
+/* ---------- kt-21: きょうのご案内を、絵で見せる (空の絵・大きな気温・服と持ち物の絵) ---------- */
+html body .kt-conc{position:relative;margin:4px 0 18px;overflow:hidden;border:1px solid #d9ebe5;border-radius:26px;background:#fff;box-shadow:0 6px 18px rgba(30,70,65,.08)}
+html body .kt-conc-sky{position:relative;min-height:168px;padding:16px 18px 30px;background:linear-gradient(180deg,#cfeaf7,#eef8f4)}
+html body .kt-conc.is-sun .kt-conc-sky,html body .kt-conc.is-part .kt-conc-sky{background:linear-gradient(180deg,#bfe3f6,#fdf3d6)}
+html body .kt-conc.is-cloud .kt-conc-sky{background:linear-gradient(180deg,#d9e6ec,#f1f6f5)}
+html body .kt-conc.is-rain .kt-conc-sky{background:linear-gradient(180deg,#c3d3df,#e6eef2)}
+html body .kt-conc.is-snow .kt-conc-sky{background:linear-gradient(180deg,#cfdcec,#f2f5fb)}
+html body .kt-conc-art{position:absolute;inset:0;width:100%;height:100%}
+html body .kt-conc-temp{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;max-width:62%}
+html body .kt-conc-temp small{font-size:15px;font-weight:700;line-height:1.5;color:#35504d}
+html body .kt-conc-temp b{margin:2px 0 0;font-size:60px;font-weight:700;line-height:1.05;letter-spacing:-.01em;color:#17403d}
+html body .kt-conc-temp span{margin-top:2px;font-size:17px;font-weight:700;line-height:1.4;color:#17403d}
+html body .kt-conc-temp em{margin-top:2px;font-style:normal;font-size:14px;font-weight:700;color:#3f4d4a}
+html body .kt-conc-sky .kt-bird{position:absolute;right:14px;bottom:6px;z-index:1;width:84px;height:84px}
+html body .kt-wear{padding:12px 14px 4px}
+html body .kt-wear p{margin:0 0 8px!important;text-align:center;font-size:15px!important;font-weight:700;letter-spacing:.14em;color:#1f6f68!important}
+html body .kt-wear ul{display:flex;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+html body .kt-wear li{flex:1 1 0;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+html body .kt-wear li span{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#eef7f4}
+html body .kt-wear li:nth-child(2) span{background:#fdeee9}
+html body .kt-wear li:nth-child(3) span{background:#f1edf9}
+html body .kt-wear li:nth-child(4) span{background:#fdf5dc}
+html body .kt-wear li svg{width:48px;height:48px}
+html body .kt-wear li b{font-size:15px;line-height:1.3;color:#2f3a3a;word-break:keep-all}
+html body .kt-conc-src{display:block;padding:6px 14px 10px;text-align:right;font-size:14px;color:#66726f}
+html body .kt-conc.is-word{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;background:linear-gradient(90deg,#eef8f4,#fff)}
+html body .kt-conc.is-word .kt-bird{flex:none;width:68px;height:68px}
+html body .kt-conc.is-word p{margin:0!important}
+html body .kt-conc.is-word small{display:block;font-size:14px;font-weight:700;color:#3f6e68}
+html body .kt-conc.is-word b{display:block;font-size:18px;line-height:1.5;color:#2f3a3a}
+@media(max-width:350px){html body .kt-conc-temp b{font-size:52px}html body .kt-wear li span{width:60px;height:60px}html body .kt-wear li svg{width:40px;height:40px}html body .kt-wear li b{font-size:14px}}
+html body .kt-conc-temp small{max-width:160%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .kt-wear li{align-self:flex-start}

@@ -82,36 +82,55 @@ function ktWxGet(k){
 }
 function ktSky(code){return code===0?['晴れ','sun']:code<=2?['晴れ時々くもり','part']:code===3?['くもり','cloud']:code<=48?['霧','cloud']:code<=67?['雨','rain']:code<=77?['雪','snow']:code<=82?['にわか雨','rain']:code<=86?['雪','snow']:['かみなり雨','rain']}
 const ktDeg=n=>{n=Math.round(n);return n<0?`氷点下${-n}度`:`${n}度`};
-/* 気温・雨・風から、服装のひとことを組み立てる */
-function ktWear(t,lo,code,pop,wind){
- const say=[t>=30?'とても暑くなります。帽子と飲み物をお持ちになり、風通しのよい服でお出かけください。':t>=25?'半そでで過ごせる暑さです。日ざしが強いので、帽子があると安心です。':t>=20?'長そでのシャツ1枚で、ちょうどよい陽気です。':t>=15?'薄手の上着やカーディガンを、1枚はおってお出かけください。':t>=10?'ジャケットやセーターがあると安心です。':t>=5?'コートが必要な寒さです。首もとをあたためるものを、ぜひ。':'厚手のコートに、手袋とマフラーをおすすめします。'];
- const snow=(code>=71&&code<=77)||code===85||code===86,rain=!snow&&code>=51;
- if(snow)say.push('雪の予報です。すべりにくい靴で、ゆっくり歩きましょう。');
- else if(rain||pop>=50)say.push(rain?'雨の予報です。傘をお持ちください。':`雨になるかもしれません（降る見こみ ${Math.round(pop)}％）。折りたたみ傘があると安心です。`);
- else if(t<5&&lo<=0)say.push('道がこおっていることがあります。足もとにお気をつけください。');
- if(wind>=30)say.push('風が強いので、帽子やスカーフは飛ばされないようご注意を。');
- else if(t>=10&&t<25&&t-lo>=9)say.push('朝晩は冷えますので、脱ぎ着しやすい服が便利です。');
- return say.slice(0,3)
+const ktTemp=n=>{n=Math.round(n);return n+'℃'};
+/* 服と持ち物の絵 */
+const ktWearArt={
+ coat:['コート','<path d="M17 6h14l9 6-4 9-4-2v23H16V19l-4 2-4-9z" fill="#5b8fb9"/><path d="M24 7v35" stroke="#fff" stroke-width="1.6"/><circle cx="27.5" cy="20" r="1.3" fill="#fff"/><circle cx="27.5" cy="28" r="1.3" fill="#fff"/><path d="M17 6l7 7 7-7" fill="none" stroke="#3f729b" stroke-width="2"/>'],
+ jacket:['上着','<path d="M17 9h14l9 6-4 8-4-2v17H16V21l-4 2-4-8z" fill="#6fb3a0"/><path d="M24 10v28" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M17 9l7 6 7-6" fill="none" stroke="#4f9482" stroke-width="2"/>'],
+ light:['うすい上着','<path d="M17 9h14l9 6-4 8-4-2v17H16V21l-4 2-4-8z" fill="#f3a995"/><path d="M19 9l5 12 5-12" fill="#fff"/><path d="M24 21v17" stroke="#fff" stroke-width="1.6"/>'],
+ shirt:['長そで','<path d="M18 9h12l10 7-3 7-5-3v20H16V20l-5 3-3-7z" fill="#f2c867"/><path d="M19 9l5 6 5-6" fill="#fff"/>'],
+ tee:['半そで','<path d="M17 10h5a2 2 0 0 0 4 0h5l10 6-4 7-5-2v19H16V21l-5 2-4-7z" fill="#7cc4e8"/>'],
+ scarf:['マフラー','<rect x="10" y="10" width="28" height="10" rx="5" fill="#ee8a73"/><rect x="25" y="16" width="10" height="24" rx="2" fill="#e2705f"/><path d="M27 40v4M30 40v4M33 40v4" stroke="#e2705f" stroke-width="1.8" stroke-linecap="round"/>'],
+ gloves:['手袋','<rect x="13" y="8" width="17" height="27" rx="8.5" fill="#9a86d0"/><ellipse cx="32.5" cy="23" rx="4.2" ry="6.5" transform="rotate(-18 32.5 23)" fill="#9a86d0"/><rect x="12" y="32" width="19" height="9" rx="2.5" fill="#7d69b8"/>'],
+ umbrella:['傘','<path d="M5 25a19 19 0 0 1 38 0z" fill="#5aa0dc"/><path d="M5 25q6-5 12.7 0 6.3-5 12.6 0 6.3-5 12.7 0" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M24 25v13a4 4 0 0 1-8 0M24 4v3" fill="none" stroke="#4a5654" stroke-width="2.4" stroke-linecap="round"/>'],
+ hat:['帽子','<ellipse cx="24" cy="31" rx="20" ry="5.5" fill="#e6c27e"/><path d="M11.5 31c0-17 25-17 25 0z" fill="#f2d9a0"/><path d="M11.8 27.5h24.4v3.5H11.8z" fill="#e2705f"/>'],
+ drink:['飲みもの','<rect x="17" y="13" width="14" height="30" rx="5" fill="#9ad6ea"/><rect x="20" y="5" width="8" height="8" rx="2" fill="#3b82d6"/><rect x="17" y="24" width="14" height="8" fill="#fff" opacity=".7"/>'],
+ boots:['すべり<br>にくい靴','<path d="M15 6h12v20l12 5a5 5 0 0 1 3 4.6V38H15z" fill="#9a7658"/><rect x="13" y="37" width="30" height="5" rx="2" fill="#4a3a2c"/><path d="M15 12h12" stroke="#fff" stroke-width="1.6" opacity=".6"/>']
+};
+/* 気温・雨・雪から、きょうの服装をえらぶ (多くても4つ) */
+function ktWear(t,lo,code,pop){
+ const a=t>=30?['tee','hat','drink']:t>=25?['tee','hat']:t>=20?['shirt']:t>=15?['shirt','light']:t>=10?['jacket']:t>=5?['coat','scarf']:['coat','scarf','gloves'];
+ const snow=(code>=71&&code<=77)||code===85||code===86;
+ if(snow||(t<5&&lo<=0))a.push('boots');else if(code>=51||pop>=50)a.push('umbrella');
+ return a.slice(0,4)
+}
+/* 案内係のカモメ (寒い日はマフラーをまく) */
+function ktBird(cold){return `<svg class="kt-bird" viewBox="0 0 84 84" aria-hidden="true"><path d="M30 72v7M40 73v7" stroke="#f2a23c" stroke-width="3" stroke-linecap="round"/><ellipse cx="38" cy="56" rx="24" ry="19" fill="#fff" stroke="#cbd9d6" stroke-width="1.5"/><path d="M22 52q12 14 30 3-6 17-24 13-8-4-6-16z" fill="#c5d5db"/><circle cx="52" cy="31" r="14" fill="#fff" stroke="#cbd9d6" stroke-width="1.5"/><path d="M40 22c2-11 22-11 24 0z" fill="#2f8f84"/><rect x="38" y="21" width="28" height="4" rx="2" fill="#1b655f"/><circle cx="57" cy="30" r="2" fill="#2f3a3a"/><circle cx="60" cy="36" r="3" fill="#f9c5bb"/><path d="M65 31l12 3.5-12 4z" fill="#f2a23c"/>${cold?'<path d="M40 42q11 7 23 0l1 6q-12 7-25 0z" fill="#ee8a73"/><path d="M45 46l-3 14h8l2-12z" fill="#e2705f"/>':''}</svg>`}
+/* 空の絵 */
+function ktSkyArt(ic){
+ const cloud=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><ellipse cx="30" cy="26" rx="30" ry="14"/><circle cx="20" cy="18" r="13"/><circle cx="38" cy="13" r="16"/></g>`;
+ const sun=(x,y)=>`<circle cx="${x}" cy="${y}" r="38" fill="#ffe08a" opacity=".35"/><circle cx="${x}" cy="${y}" r="24" fill="#ffd25e"/>`;
+ const art={sun:sun(262,44),part:sun(262,40)+cloud(205,38,1.15,'#fff'),cloud:cloud(190,22,1.25,'#fff')+cloud(140,56,.8,'#e9f0f2'),
+  rain:cloud(190,16,1.25,'#eef2f5')+'<path d="M212 72l-5 14M232 72l-5 14M252 72l-5 14M222 90l-4 11M242 90l-4 11" stroke="#6aa9de" stroke-width="3.5" stroke-linecap="round"/>',
+  snow:cloud(190,16,1.25,'#fff')+'<g fill="#fff" stroke="#bcd7ea" stroke-width="1.2"><circle cx="208" cy="78" r="4"/><circle cx="230" cy="88" r="4.5"/><circle cx="252" cy="76" r="4"/><circle cx="218" cy="102" r="3.5"/><circle cx="244" cy="104" r="4"/></g>'};
+ return `<svg class="kt-conc-art" viewBox="0 0 360 160" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${art[ic]}<path d="M0 138q45-16 90 0t90 0 90 0 90 0v22H0z" fill="#bfe6dc"/><path d="M0 148q45-12 90 0t90 0 90 0 90 0v12H0z" fill="#fff" opacity=".75"/></svg>`
 }
 function ktConcierge(){
- const h=new Date().getHours(),hi=(h>=5&&h<10?'おはようございます':h>=10&&h<17?'こんにちは':'こんばんは')+(appAccount&&data.name?`、${esc(data.name)}さん。`:'。');
- const box=(body,src)=>`<section class="kt-conc" id="kt-conc" aria-label="きょうのご案内"><p class="kt-conc-head"><i>${ktWxIcon('bell')}</i>きょうのご案内</p><p class="kt-conc-hi">${hi}</p>${body}${src?'<small class="kt-conc-src">天気と気温：Open-Meteo の予報</small>':''}</section>`;
- const wx=(title,sub,icon)=>`<div class="kt-conc-wx"><span>${ktWxIcon(icon)}</span><div><b>${title}</b><small>${sub}</small></div></div>`;
- const says=a=>`<ul class="kt-conc-say">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
- if(after())return box(says(['旅のつかれが出るころです。どうぞ、ゆっくりお休みください。','写真やひとことは、落ち着いてからで大丈夫です。']));
+ const h=new Date().getHours(),hi=(h>=5&&h<10?'おはようございます':h>=10&&h<17?'こんにちは':'こんばんは')+(appAccount&&data.name?`、${esc(data.name)}さん`:'');
+ const wrap=(cls,body)=>`<section class="kt-conc ${cls}" id="kt-conc" aria-label="きょうのご案内">${body}</section>`;
+ /* 天気を出さないとき: カモメと、ひとことだけ */
+ const word=(t,cold)=>wrap('is-word',`${ktBird(cold)}<p><small>${hi}</small><b>${t}</b></p>`);
+ const full=(w,i,place,now)=>{
+  const code=w.d.weather_code[i],[sky,ic]=ktSky(code),hiT=w.d.temperature_2m_max[i],lo=w.d.temperature_2m_min[i],t=now==null?hiT:h<14?Math.max(hiT,now):now,items=ktWear(t,lo,code,w.d.precipitation_probability_max[i]||0);
+  return wrap('is-'+ic,`<div class="kt-conc-sky">${ktSkyArt(ic)}<div class="kt-conc-temp"><small>${hi}</small><b>${ktTemp(now==null?hiT:now)}</b><span>${place} ・ ${sky}</span><em>${now==null?'':`最高 ${ktTemp(hiT)}　`}最低 ${ktTemp(lo)}</em></div>${ktBird(t<10)}</div>
+  <div class="kt-wear" role="group" aria-label="${now==null?'出港の日':'きょう'}の服装"><p>${now==null?'出港の日の服装':'きょうの服装'}</p><ul>${items.map(k=>`<li><span><svg viewBox="0 0 48 48" aria-hidden="true">${ktWearArt[k][1]}</svg></span><b>${ktWearArt[k][0]}</b></li>`).join('')}</ul></div><small class="kt-conc-src">天気：Open-Meteo の予報</small>`)
+ };
+ if(after())return word('ゆっくり、お休みください。');
  const k=onboard()?'hakodate':'yokohama',name=ktWxPlaces[k][0],w=ktWxGet(k);
- if(onboard()){
-  if(!w)return box(ktWxFail[k]?says(['いまは天気を調べられませんでした。海の近くは風が冷たいことがあります。上着を1枚お持ちになると安心です。']):'<p class="kt-conc-wait">函館の天気を調べています…</p>');
-  const [sky,ic]=ktSky(w.d.weather_code[0]),now=w.c.temperature_2m,hiT=w.d.temperature_2m_max[0],lo=w.d.temperature_2m_min[0];
-  return box(wx(`<span>きょうの${name}は、</span><span>${sky}</span>`,`<span>いま ${ktDeg(now)}</span><span>最高 ${ktDeg(hiT)}</span><span>最低 ${ktDeg(lo)}</span>`,ic)+says(ktWear(h<14?Math.max(hiT,now):now,lo,w.d.weather_code[0],w.d.precipitation_probability_max[0]||0,Math.max(w.c.wind_speed_10m||0,h<14?(w.d.wind_speed_10m_max?.[0]||0):0))),true)
- }
- const days=data.status===6?3:sampleCountdownDays(),next=ktPrep.findIndex((_,i)=>!data.checks.includes(i));
- const lead=next<0?'準備はととのっています。あとは、体調をととのえてお待ちください。':`出港まで、あと${days}日です。準備は、ひとつずつで大丈夫です。`;
- if(days>=0&&days<=15&&w&&w.d.weather_code[days]!=null){
-  const [sky,ic]=ktSky(w.d.weather_code[days]),hiT=w.d.temperature_2m_max[days],lo=w.d.temperature_2m_min[days];
-  return box(says([lead])+wx(`<span>出港の日の${name}は、</span><span>${sky}の見こみ</span>`,`<span>最高 ${ktDeg(hiT)}</span><span>最低 ${ktDeg(lo)}</span>`,ic)+says(ktWear(hiT,lo,w.d.weather_code[days],w.d.precipitation_probability_max[days]||0,w.d.wind_speed_10m_max?.[days]||0)),true)
- }
- return box(says([lead,days>15?'出港が近づきましたら、当日の天気と、おすすめの服装をここでお知らせします。':w||ktWxFail[k]?'当日の服装は、下の「持ち物と服装を見る」でご確認いただけます。':'出港の日の天気を調べています…']))
+ if(onboard())return w?full(w,0,name,w.c.temperature_2m):word(ktWxFail[k]?'上着を1枚、お持ちください。':'天気を調べています…');
+ const days=data.status===6?3:sampleCountdownDays();
+ if(days>=0&&days<=15&&w&&w.d.weather_code[days]!=null)return full(w,days,'出港の日の'+name,null);
+ return word(ktPrep.some((_,i)=>!data.checks.includes(i))?'準備は、ひとつずつで大丈夫です。':'準備は、ととのいました。')
 }
 function ktHome(){
  return `<div class="kt-page kt-home">${ktSampleBar()}${ktNowCard()}${ktConcierge()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2><div class="kt-list">${ktOtherRows()}</div></section>${ktTogether()}${ktSenryu()}</div>`
