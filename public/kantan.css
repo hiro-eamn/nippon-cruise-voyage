@@ -615,3 +615,6 @@ html body .kt-spot h2{align-items:flex-start;font-size:20px!important}
 html body .kt-pin.is-mini{z-index:0}
 html body[data-kt-tab="portMap"] .gm-foot{margin:0!important;padding:6px 0 8px!important}
 @media(max-width:350px){html body[data-kt-tab="portMap"] .gm-head h1{padding-left:92px;font-size:21px!important;letter-spacing:.02em}html body .kt-map-place b{font-size:27px}html body[data-kt-tab="portMap"] .gmap #kt-ship-cta span{font-size:17px;letter-spacing:.02em}html body[data-kt-tab="portMap"] .gmap #port-nearest-button span::after{font-size:15px}html body .kt-nav-stats b{font-size:25px}html body .kt-nav-stats p.is-ship b{font-size:21px}html body .kt-spot{grid-template-columns:92px 1fr;gap:10px}html body .kt-spot .kt-spot-photo{width:92px}}
+/* kt-19: スポット名が「閉じる」の下にもぐらないように */
+html body .gmap .gm-sheet .kt-spot h2{padding:0 42px 0 0!important;min-height:44px}
+html body .gmap .gm-sheet .kt-spot h2 span{word-break:auto-phrase;line-break:strict}
