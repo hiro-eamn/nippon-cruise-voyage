@@ -462,3 +462,9 @@ html body main .tag{background:#d9f1ea!important;color:#1b5e58!important}
 html body main .pl-note{background:#eef8f5!important}
 html body main p.demo{background:rgba(255,255,255,.7)!important}
 html body main .tour-photo{background-color:#dfeeea!important}
+/* kt-13: せまい画面・背の低い画面の手当て、案内の窓にも淡い色 */
+html body .kt-kicker span{white-space:nowrap}
+@media(max-width:350px){html body .kt-kicker{font-size:16px;letter-spacing:.04em;gap:6px}html body .kt-kicker::before,html body .kt-kicker::after{width:14px;margin:0}}
+@media(max-height:760px){html body .kt-page .kt-now-photo{height:156px}html body .kt-page .kt-now::before{height:188px}html body .kt-page .kt-hero.is-small .kt-now-photo{height:124px}html body .kt-page .kt-hero.is-small::before{height:156px}html body .kt-hero-body{margin-top:12px;gap:4px}}
+html body dialog#dialog{background:linear-gradient(180deg,#e9f7f2 0,#fff 110px)!important;border:0!important}
+html body dialog#dialog::backdrop{background:rgba(27,60,56,.42)}
