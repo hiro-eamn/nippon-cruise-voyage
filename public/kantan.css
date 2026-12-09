@@ -618,3 +618,23 @@ html body[data-kt-tab="portMap"] .gm-foot{margin:0!important;padding:6px 0 8px!i
 /* kt-19: スポット名が「閉じる」の下にもぐらないように */
 html body .gmap .gm-sheet .kt-spot h2{padding:0 42px 0 0!important;min-height:44px}
 html body .gmap .gm-sheet .kt-spot h2 span{word-break:auto-phrase;line-break:strict}
+
+/* ---------- kt-20: きょうのご案内 (天気と服装のひとこと) ---------- */
+html body .kt-conc{position:relative;margin:4px 0 18px;padding:16px 18px 14px;border:1px solid #d9ebe5;border-radius:24px;background:linear-gradient(180deg,#fff,#f6fcfa);box-shadow:0 6px 18px rgba(30,70,65,.07)}
+html body .kt-conc-head{display:flex;align-items:center;gap:8px;margin:0 0 8px!important;font-size:15px!important;font-weight:700;letter-spacing:.12em;color:#1f6f68!important}
+html body .kt-conc-head i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(160deg,#fde3dc,#fbcdc3);color:#8a4a3d}
+html body .kt-conc-head .kt-ic{width:21px;height:21px}
+html body .kt-conc-hi{margin:0 0 10px!important;font-size:20px!important;font-weight:700;line-height:1.5!important;color:#2f3a3a!important}
+html body .kt-conc-wx{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 14px;border-radius:18px;background:#e6f5f0}
+html body .kt-conc-wx>span{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:#d98a1f}
+html body .kt-conc-wx .kt-ic{width:30px;height:30px}
+html body .kt-conc-wx b{display:block;font-size:18px;line-height:1.4;color:#17403d}
+html body .kt-conc-wx small{display:block;margin-top:2px;font-size:15px;line-height:1.5;color:#3f4d4a}
+html body .kt-conc-say{margin:0!important;padding:0!important;list-style:none}
+html body .kt-conc-say li{margin:0 0 6px;font-size:17px;line-height:1.75;color:#2f3a3a}
+html body .kt-conc-say+.kt-conc-wx{margin-top:10px}
+html body .kt-conc-wait{margin:0!important;font-size:16px!important;color:#4a5654!important}
+html body .kt-conc-src{display:block;margin-top:4px;font-size:14px;color:#66726f}
+html body .kt-conc-wx b span,html body .kt-conc-wx small span{display:inline-block;white-space:nowrap}
+html body .kt-conc-wx small span{margin-right:12px}
+html body .kt-conc-say li,html body .kt-conc-hi{word-break:auto-phrase;line-break:strict}

@@ -68,8 +68,53 @@ function ktSenryu(){
  const i=Math.floor(Date.now()/86400000)%voyageSenryu.length,lines=voyageSenryu[i].split('/');
  return `<section class="kt-senryu" aria-label="きょうの船旅川柳　${lines.join('　')}"><small>きょうの船旅川柳</small><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p>${(typeof senryuArt!=='undefined'&&senryuArt[i])||''}</section>`
 }
+/* ---------- きょうのご案内 (kt-20): その日の天気と気温から、服装をひとこと ---------- */
+const ktWxPlaces={hakodate:['函館',41.77,140.73],yokohama:['横浜',35.45,139.64]};
+const ktWxIcons={sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',part:'<circle cx="8" cy="8" r="3"/><path d="M8 2.2v1.4M2.2 8h1.4M3.9 3.9l1 1M12.1 3.9l-1 1M8.5 19h8.3a3.6 3.6 0 0 0 .5-7.2 5 5 0 0 0-9.5 1.4A3 3 0 0 0 8.5 19z"/>',cloud:'<path d="M7 19h10a4 4 0 0 0 .6-8 5.6 5.6 0 0 0-10.7 1.5A3.3 3.3 0 0 0 7 19z"/>',rain:'<path d="M7 15h10a4 4 0 0 0 .6-8A5.6 5.6 0 0 0 6.9 8.5 3.3 3.3 0 0 0 7 15zM8.5 18l-1 3M12.5 18l-1 3M16.5 18l-1 3"/>',snow:'<path d="M7 14.5h10a4 4 0 0 0 .6-8A5.6 5.6 0 0 0 6.9 8 3.3 3.3 0 0 0 7 14.5zM8 18.5h.01M12 18.5h.01M16 18.5h.01M10 21.5h.01M14 21.5h.01"/>',bell:'<path d="M4 18h16M5.5 18a6.5 6.5 0 0 1 13 0M12 11.5V9M10 9h4M2.5 21h19"/>'};
+const ktWxIcon=n=>`<svg class="kt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ktWxIcons[n]}</svg>`;
+let ktWx={};const ktWxBusy={},ktWxFail={};
+try{ktWx=JSON.parse(sessionStorage.getItem('ktWx')||'{}')}catch(e){}
+function ktWxGet(k){
+ const w=ktWx[k];if(w&&Date.now()-w.t<18e5)return w;
+ if(!ktWxBusy[k]&&!ktWxFail[k]){ktWxBusy[k]=true;const [,lat,lng]=ktWxPlaces[k];
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code,wind_speed_10m_max&timezone=Asia%2FTokyo&forecast_days=16`).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!j.current||!j.daily)throw 0;ktWx[k]={t:Date.now(),c:j.current,d:j.daily};try{sessionStorage.setItem('ktWx',JSON.stringify(ktWx))}catch(e){}}).catch(()=>{ktWxFail[k]=true}).finally(()=>{ktWxBusy[k]=false;const n=document.getElementById('kt-conc');if(n&&tab==='home')n.outerHTML=ktConcierge()})}
+ return w||null
+}
+function ktSky(code){return code===0?['晴れ','sun']:code<=2?['晴れ時々くもり','part']:code===3?['くもり','cloud']:code<=48?['霧','cloud']:code<=67?['雨','rain']:code<=77?['雪','snow']:code<=82?['にわか雨','rain']:code<=86?['雪','snow']:['かみなり雨','rain']}
+const ktDeg=n=>{n=Math.round(n);return n<0?`氷点下${-n}度`:`${n}度`};
+/* 気温・雨・風から、服装のひとことを組み立てる */
+function ktWear(t,lo,code,pop,wind){
+ const say=[t>=30?'とても暑くなります。帽子と飲み物をお持ちになり、風通しのよい服でお出かけください。':t>=25?'半そでで過ごせる暑さです。日ざしが強いので、帽子があると安心です。':t>=20?'長そでのシャツ1枚で、ちょうどよい陽気です。':t>=15?'薄手の上着やカーディガンを、1枚はおってお出かけください。':t>=10?'ジャケットやセーターがあると安心です。':t>=5?'コートが必要な寒さです。首もとをあたためるものを、ぜひ。':'厚手のコートに、手袋とマフラーをおすすめします。'];
+ const snow=(code>=71&&code<=77)||code===85||code===86,rain=!snow&&code>=51;
+ if(snow)say.push('雪の予報です。すべりにくい靴で、ゆっくり歩きましょう。');
+ else if(rain||pop>=50)say.push(rain?'雨の予報です。傘をお持ちください。':`雨になるかもしれません（降る見こみ ${Math.round(pop)}％）。折りたたみ傘があると安心です。`);
+ else if(t<5&&lo<=0)say.push('道がこおっていることがあります。足もとにお気をつけください。');
+ if(wind>=30)say.push('風が強いので、帽子やスカーフは飛ばされないようご注意を。');
+ else if(t>=10&&t<25&&t-lo>=9)say.push('朝晩は冷えますので、脱ぎ着しやすい服が便利です。');
+ return say.slice(0,3)
+}
+function ktConcierge(){
+ const h=new Date().getHours(),hi=(h>=5&&h<10?'おはようございます':h>=10&&h<17?'こんにちは':'こんばんは')+(appAccount&&data.name?`、${esc(data.name)}さん。`:'。');
+ const box=(body,src)=>`<section class="kt-conc" id="kt-conc" aria-label="きょうのご案内"><p class="kt-conc-head"><i>${ktWxIcon('bell')}</i>きょうのご案内</p><p class="kt-conc-hi">${hi}</p>${body}${src?'<small class="kt-conc-src">天気と気温：Open-Meteo の予報</small>':''}</section>`;
+ const wx=(title,sub,icon)=>`<div class="kt-conc-wx"><span>${ktWxIcon(icon)}</span><div><b>${title}</b><small>${sub}</small></div></div>`;
+ const says=a=>`<ul class="kt-conc-say">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ if(after())return box(says(['旅のつかれが出るころです。どうぞ、ゆっくりお休みください。','写真やひとことは、落ち着いてからで大丈夫です。']));
+ const k=onboard()?'hakodate':'yokohama',name=ktWxPlaces[k][0],w=ktWxGet(k);
+ if(onboard()){
+  if(!w)return box(ktWxFail[k]?says(['いまは天気を調べられませんでした。海の近くは風が冷たいことがあります。上着を1枚お持ちになると安心です。']):'<p class="kt-conc-wait">函館の天気を調べています…</p>');
+  const [sky,ic]=ktSky(w.d.weather_code[0]),now=w.c.temperature_2m,hiT=w.d.temperature_2m_max[0],lo=w.d.temperature_2m_min[0];
+  return box(wx(`<span>きょうの${name}は、</span><span>${sky}</span>`,`<span>いま ${ktDeg(now)}</span><span>最高 ${ktDeg(hiT)}</span><span>最低 ${ktDeg(lo)}</span>`,ic)+says(ktWear(h<14?Math.max(hiT,now):now,lo,w.d.weather_code[0],w.d.precipitation_probability_max[0]||0,Math.max(w.c.wind_speed_10m||0,h<14?(w.d.wind_speed_10m_max?.[0]||0):0))),true)
+ }
+ const days=data.status===6?3:sampleCountdownDays(),next=ktPrep.findIndex((_,i)=>!data.checks.includes(i));
+ const lead=next<0?'準備はととのっています。あとは、体調をととのえてお待ちください。':`出港まで、あと${days}日です。準備は、ひとつずつで大丈夫です。`;
+ if(days>=0&&days<=15&&w&&w.d.weather_code[days]!=null){
+  const [sky,ic]=ktSky(w.d.weather_code[days]),hiT=w.d.temperature_2m_max[days],lo=w.d.temperature_2m_min[days];
+  return box(says([lead])+wx(`<span>出港の日の${name}は、</span><span>${sky}の見こみ</span>`,`<span>最高 ${ktDeg(hiT)}</span><span>最低 ${ktDeg(lo)}</span>`,ic)+says(ktWear(hiT,lo,w.d.weather_code[days],w.d.precipitation_probability_max[days]||0,w.d.wind_speed_10m_max?.[days]||0)),true)
+ }
+ return box(says([lead,days>15?'出港が近づきましたら、当日の天気と、おすすめの服装をここでお知らせします。':w||ktWxFail[k]?'当日の服装は、下の「持ち物と服装を見る」でご確認いただけます。':'出港の日の天気を調べています…']))
+}
 function ktHome(){
- return `<div class="kt-page kt-home">${ktSampleBar()}${ktNowCard()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2><div class="kt-list">${ktOtherRows()}</div></section>${ktTogether()}${ktSenryu()}</div>`
+ return `<div class="kt-page kt-home">${ktSampleBar()}${ktNowCard()}${ktConcierge()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2><div class="kt-list">${ktOtherRows()}</div></section>${ktTogether()}${ktSenryu()}</div>`
 }
 function ktToday(){const d=new Date();return `${d.getMonth()+1}月${d.getDate()}日 ${'日月火水木金土'[d.getDay()]}曜日`}
 home=ktHome;
