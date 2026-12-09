@@ -50,12 +50,12 @@ function ktDoCard(){
  if(after())return `<section class="kt-do" aria-label="いま、すること">${head}<h2>旅の写真を、1枚のせる</h2><p>ひとことを添えると、同じ船に乗ったみなさんに届きます。</p><button class="kt-go" onclick="newPost()">${ktIcon('camera')}<span>写真をのせる</span></button>${ktNeedLogin()}</section>`;
  const next=ktPrep.findIndex((_,i)=>!data.checks.includes(i)),done=data.checks.length;
  const dots=`<div class="kt-steps" role="img" aria-label="準備は4つのうち${done}つ済み">${ktPrep.map((_,i)=>`<i class="${data.checks.includes(i)?'is-done':''}">${data.checks.includes(i)?ktIcon('check'):i+1}</i>`).join('')}<span>${done<4?`のこり ${4-done}つ`:'ぜんぶ済み'}</span></div>`;
- if(next<0)return `<section class="kt-do" aria-label="いま、すること">${head}<h2>準備は、ととのいました</h2><p>あとは出港の日を待つだけです。旅の流れを見ておきませんか。</p>${dots}<button class="kt-go" onclick="go('plan')">${ktIcon('cal')}<span>旅の予定を見る</span></button></section>`;
+ if(next<0)return `<section class="kt-do" aria-label="いま、すること">${head}<h2>準備は、ととのいました</h2><p>あとは、出港の日を待つだけです。</p>${dots}<button class="kt-go" onclick="go('plan')">${ktIcon('cal')}<span>旅の予定を見る</span></button></section>`;
  return `<section class="kt-do" aria-label="いま、すること">${head}<h2>${ktPrep[next]}</h2>${dots}<button class="kt-go" onclick="checkItem(${next},true)">${ktIcon('check')}<span>できました</span></button>${ktNeedLogin()}<button class="kt-link" onclick="packing()">持ち物と服装を見る</button></section>`
 }
 function ktOtherRows(){
  const bookings=(data.tourBookings||[]).length,help=ktRow('chat','こまったら相談する','日本語でお手伝いします',"go('support')");
- if(onboard())return ktRow('cal','今日の予定を見る','食事や催しの時間',"planDay=4;go('plan')")+help;
+ if(onboard())return ktRow('cal','今日の予定を見る','食事や催しの時間',"planDay=4;go('plan')")+ktRow('qr','乗船コードを見せる','船に戻るときに使います','showBoardingCode()')+help;
  if(after())return ktRow('stamp','スタンプ帳を見る','訪れた港と、旅とも',"go('stamp')")+ktRow('assets/voyage-hero.webp','次の船旅をさがす','コースを見る',"courses()")+help;
  return ktRow('assets/ports/y-yamashita.webp','旅の予定を見る','10日間の流れ',"go('plan')")+ktRow('assets/ports/h-goryokaku.webp','寄港地のツアーをえらぶ',bookings?`お申し込み済み ${bookings}件`:'港での観光',"go('tours')")+help
 }

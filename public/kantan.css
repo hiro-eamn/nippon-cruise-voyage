@@ -354,7 +354,7 @@ html body header .brand .brand-logo{max-width:158px!important}
 html body header .headerActions{flex:1 1 auto!important;justify-content:space-between}
 html body header .headerActions .notification-bell{margin-left:auto!important;padding:0!important;width:48px!important;height:48px!important;justify-content:center}
 html body header .headerActions .bell-caption{display:none!important}
-html body header .headerActions .boarding-entry{background:linear-gradient(180deg,#2a8a80,#1f6f68)!important;padding:0 12px 0 10px!important}
+html body header .headerActions .boarding-entry{background:linear-gradient(180deg,#257f77,#1b655f)!important;padding:0 12px 0 10px!important}
 @media(max-width:400px){html body header .headerActions .boarding-entry span{display:none!important}html body header .headerActions .boarding-entry{padding:0!important;width:48px!important;justify-content:center}}
 /* いちばん上: 波の形に切った大きな写真 + まん中にそろえた文字 */
 html body .kt-page .kt-now{padding:0;border:0!important;border-radius:0;background:none;box-shadow:none!important;overflow:visible;text-align:center}
@@ -396,7 +396,7 @@ html body main .kt-do h2,html body main .kt-block>h2,html body main .kt-title,ht
 html body main .kt-do h2{font-size:23px;letter-spacing:.04em}
 html body main .kt-block>h2::before{width:30px;height:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 14' fill='none' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M2 6q6-6 12-1t12-3' stroke='%237fcdbb'/%3E%3Cpath d='M8 11q5-4 10-1t9-3' stroke='%23f3a091'/%3E%3C/svg%3E")}
 html body main .kt-block>h2::after{background:linear-gradient(90deg,rgba(127,205,187,.7),rgba(127,205,187,0))}
-html body .kt-go,html body nav#nav button.active .navicon{background:linear-gradient(180deg,#2a8a80,#1f6f68)!important}
+html body .kt-go,html body nav#nav button.active .navicon{background:linear-gradient(180deg,#257f77,#1b655f)!important}
 html body .kt-go{box-shadow:0 8px 18px rgba(35,118,111,.3),inset 0 1px 0 rgba(255,255,255,.25)!important}
 html body .kt-row>i:not(.is-photo){background:linear-gradient(160deg,#e3f5ef,#cdebe2)}
 html body .kt-list .kt-row+.kt-row::before{background:rgba(40,90,85,.1)}
@@ -477,7 +477,7 @@ html body #modal .repeat-offer{background:#fde6e0!important}
 html body #modal .guide-stage{background:#d9f1ea!important;color:#1b5e58!important}
 html body #modal input:not([type=checkbox]):not([type=radio]):not([type=file]),html body #modal textarea,html body #modal select,html body main input:not([type=checkbox]):not([type=radio]):not([type=file]),html body main textarea,html body main select{border-color:#c9dcd7!important;border-radius:16px}
 html body #modal input:focus,html body #modal textarea:focus,html body #modal select:focus,html body main input:focus,html body main textarea:focus{outline:3px solid rgba(127,205,187,.55)!important;outline-offset:1px;border-color:#23766f!important}
-html body button.primary{background:linear-gradient(180deg,#2a8a80,#1f6f68)!important;border:0!important;box-shadow:0 6px 14px rgba(35,118,111,.26),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body button.primary{background:linear-gradient(180deg,#257f77,#1b655f)!important;border:0!important;box-shadow:0 6px 14px rgba(35,118,111,.26),inset 0 1px 0 rgba(255,255,255,.22)!important}
 html body button.primary:active{transform:scale(.98)}
 html body button:focus-visible,html body a:focus-visible{outline:3px solid rgba(35,118,111,.55);outline-offset:2px}
 html body .kt-page .kt-now-photo::after{content:"";position:absolute;inset:0;background:inherit;-webkit-mask:none;mask:none;animation:kt-drift 22s ease-in-out infinite alternate;transform-origin:60% 50%}
@@ -487,3 +487,6 @@ html body .kt-page .kt-now-photo::after{height:auto;width:auto}
 html body .kt-do-label em{margin-left:auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-size:14px;font-weight:700;letter-spacing:.04em;color:#566462}
 @media(min-width:761px){html body header{position:sticky}html body header .brand,html body header.is-onboard .brand{left:50%!important;right:auto!important}}
 @media(min-width:761px){html body header .brand,html body header.is-onboard .brand{grid-area:1/1/-1/-1!important}}
+/* kt-16: 文字の読みやすさ (緑を少し濃く)、押したときの灰色の影を消す */
+html body button,html body a{-webkit-tap-highlight-color:transparent}
+html body .kt-row>i.is-qr{background:linear-gradient(160deg,#fde3dc,#fbcdc3);color:#8a4a3d}
