@@ -32,7 +32,7 @@ function ktRow(ic,name,sub,act){return `<button class="kt-row" onclick="${act}">
 
 /* ---------- いま ---------- */
 const ktPrep=['パスポートなど、本人確認の書類を用意する','乗船の書類を用意する','集合する場所と時間を確かめる','お薬と手荷物を用意する'];
-const ktHero=(src,kicker,place,extra,cls)=>`<section class="kt-now kt-hero ${cls||''}" aria-label="いまの状況"><div class="kt-now-photo" style="background-image:url('${src}')" role="img" aria-label="旅の写真"></div><div class="kt-hero-body"><p class="kt-kicker">${kicker}</p><h1 class="kt-place">${place}</h1>${extra||''}</div></section>`;
+const ktHero=(src,kicker,place,extra,cls)=>`<section class="kt-now kt-hero ${cls||''}" aria-label="${cls&&cls.includes('is-small')?'みんな':'いまの状況'}"><div class="kt-now-photo" style="background-image:url('${src}')" role="img" aria-label="旅の写真"></div><div class="kt-hero-body"><p class="kt-kicker">${kicker}</p><h1 class="kt-place">${place}</h1>${extra||''}</div></section>`;
 const ktSpots=[['h-market','函館朝市','海の幸'],['h-kanemori','赤レンガ倉庫','おみやげ'],['h-goryokaku','五稜郭公園','星形のお堀']];
 const ktNeedLogin=()=>!appAccount&&!accountLoading?'<p class="kt-need">押すと、ログインの案内が出ます。</p>':'';
 function ktNowCard(){
@@ -113,7 +113,7 @@ function ktCommunity(){
  const friends=encounterItems('friends'),ids=ktFriendIds();
  if(!ids.length)ktWho='all';
  const posts=allPosts().filter(p=>ktWho==='all'||ids.includes(p.authorId));
- return `<div class="kt-page kt-everyone"><div class="kt-banner" style="background-image:url('assets/voyage-couple.webp')"><h1 class="kt-title">みんな</h1></div><p class="kt-lead">同じ船のみなさんと、写真やひとことを見せ合えます。</p>
+ return `<div class="kt-page kt-everyone">${ktHero('assets/voyage-couple.webp',`${ktIcon('people')}<span>同じ船のみなさんと</span>`,'みんな','<p class="kt-hero-note">写真やひとことを、見せ合えます。</p>','is-text is-small')}
  <button class="kt-go" onclick="newPost()">${ktIcon('camera')}<span>写真をのせる</span></button>${ktNeedLogin()}
  <section class="kt-block kt-friends" aria-label="旅とも（船で出会った人）"><h2>旅とも<small>船で出会った人</small></h2>${friends.length?`<div class="kt-faces">${friends.map(f=>`<button onclick="encounterDetail('friends','${esc(f.id)}')"><i>${avatarMarkup(f.avatar,f.avatarImage)}</i><span>${esc(f.name)}</span></button>`).join('')}</div>`:'<p class="kt-quiet">仲よくなった人と、おたがいのQRを見せ合うと、ここに顔がならびます。</p>'}<button class="kt-wide" onclick="showMyFriendQR()">${ktIcon('qr')}旅ともを記録する</button></section>
  <section class="kt-block" aria-label="みんなの写真"><h2>${ktWho==='friends'?'旅ともの写真':'みんなの写真'}</h2>${ids.length?`<div class="kt-seg" role="group" aria-label="だれの写真を見るか">${[['all','みんな'],['friends','旅ともだけ']].map(([k,n])=>`<button class="${ktWho===k?'is-on':''}" aria-pressed="${ktWho===k}" onclick="ktWho='${k}';render()">${n}</button>`).join('')}</div>`:''}

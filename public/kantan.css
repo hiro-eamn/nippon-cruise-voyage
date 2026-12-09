@@ -420,3 +420,45 @@ html body header .headerActions .boarding-entry{gap:4px!important;padding:0 10px
 @media(min-width:385px) and (max-width:400px){html body header .headerActions .boarding-entry span{display:block!important}html body header .headerActions .boarding-entry{width:auto!important;padding:0 10px 0 8px!important}}
 html body header .brand,html body header.is-onboard .brand{width:152px!important;max-width:152px!important}
 @media(max-width:440px){html body header .headerActions .boarding-entry span{display:none!important}html body header .headerActions .boarding-entry{padding:0!important;width:48px!important;height:48px!important;justify-content:center}}
+
+/* ---------- kt-12: 奥の画面も同じ色と書体に。写真のふちに色の波 ---------- */
+:root{--ya-serif:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Kosugi Maru","BIZ UDPGothic","Yu Gothic UI","Yu Gothic",sans-serif;
+ --ya-green:#23766f;--ya-green-d:#1b5e58;--ya-coral:#e2705f;--ya-coral-d:#b4513f;--ya-peach:#fde6e0;--ya-mint:#d9f1ea;--ya-lemon:#fbf2d4;--ya-sky:#e1f0f8;--ya-hair:#e3ecea;--ya-gold:#8fd0c0;--ya-gold-d:#2a7a71;
+ --ai-bg:#fbfdfc;--ai-ink:#2f3a3a;--ai-sub:#566462;--ai-navy:#23766f;--ai-navy-2:#1b5e58;--ai-red:#b4513f;--ai-gold:#2a7a71;--ai-line:#e3ecea;--ai-soft:#d9f1ea;--ai-sand:#eef8f5;--ai-radius:24px;--ai-shadow:0 1px 2px rgba(40,80,75,.05),0 10px 26px rgba(40,80,75,.09);
+ --ink:#2f3a3a;--teal:#23766f;--pale:#d9f1ea;--sand:#fbfdfc;--line:#e3ecea;--muted:#566462;--gold:#2a7a71;--coral:#b4513f;--navy:#23766f;--red:#b4513f;
+ --ui-ink:#2f3a3a;--ui-sub:#566462;--ui-teal:#23766f;--ui-teal-dark:#1b5e58;--ui-red:#b4513f;--ui-line:#e3ecea;--ui-radius:24px;--ui-shadow:0 1px 2px rgba(40,80,75,.05),0 10px 26px rgba(40,80,75,.09);
+ --pl-ship:#23766f;--pl-ship-bg:#d9f1ea;--pl-meal:#8a5a1c;--pl-meal-bg:#fbf0cf;--pl-tour:#b4513f;--pl-tour-bg:#fde6e0;
+ --kt-ink:#2f3a3a;--kt-sub:#566462}
+html body .kt-senryu p{font-family:"Hiragino Mincho ProN","Zen Old Mincho","Yu Mincho",serif}
+html body main h1,html body main h2,html body main h3,html body dialog h2{letter-spacing:.06em}
+/* 写真のうしろに、ミントとコーラルの波をのぞかせる */
+html body .kt-page .kt-now{position:relative}
+html body .kt-page .kt-now::before{content:"";position:absolute;left:calc(50% - 50vw);width:100vw;top:-26px;height:254px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 4C22 -4 40 12 60 5S88 -2 100 10V30H0Z' fill='%23bfe7dc' fill-opacity='.9'/%3E%3Cpath d='M0 78C20 92 40 76 58 86S86 100 100 84V60H0Z' fill='%23fbcfc6' fill-opacity='.9'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
+html body .kt-page .kt-now-photo{position:relative}
+html body .kt-page .kt-hero.is-small::before{height:196px}
+html body .kt-page .kt-hero.is-small .kt-now-photo{height:150px;background-position:center 30%}
+@media(min-width:761px){html body .kt-page .kt-now::before{left:0;width:100%}}
+/* 入口の四角の下に、白い波 */
+html body .kt-tiles button{position:relative;overflow:hidden}
+html body .kt-tiles button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0 14C20 2 38 22 58 12S86 6 100 16V30H0Z' fill='%23fff' fill-opacity='.38'/%3E%3Cpath d='M0 22C24 12 44 28 64 20S90 18 100 24V30H0Z' fill='%23fff' fill-opacity='.4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
+html body .kt-tiles button>*{position:relative;z-index:1}
+/* 「わたし」の題: まん中に */
+html body main .kt-me>.kt-title{display:grid;justify-items:center;gap:4px;text-align:center;font-size:32px;letter-spacing:.14em}
+html body main .kt-me>.kt-title::before{content:"";width:44px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 14' fill='none' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M2 6q6-6 12-1t12-3' stroke='%237fcdbb'/%3E%3Cpath d='M8 11q5-4 10-1t9-3' stroke='%23f3a091'/%3E%3C/svg%3E") center/contain no-repeat}
+html body .kt-everyone .kt-go{margin-top:-4px}
+html body .kt-page .kt-now::before{height:236px}
+html body .kt-hero-body{position:relative;z-index:1;margin-top:16px}
+html body .kt-page .kt-hero.is-small::before{height:182px}
+/* 奥の画面に残っていた生成り・金色を、ミントにそろえる */
+html body main .intro-emblem{background:#d9f1ea!important;border-color:#bfe7dc!important;color:#23766f!important}
+html body main .intro-emblem svg,html body main .intro-emblem svg *{color:#23766f!important}
+html body main .stamp-tabs{background:#e6f3ef!important}
+html body main .collection-caption,html body main .collection-caption span{color:#566462!important}
+html body main .progress{background:#e3ecea!important}
+html body main .stamp-sheet{background:#f4fbf8!important}
+html body main .ticket-strip{background:#d9f1ea!important;color:#1b5e58!important}
+html body main .ticket-strip *{color:#1b5e58!important}
+html body main .tag{background:#d9f1ea!important;color:#1b5e58!important}
+html body main .pl-note{background:#eef8f5!important}
+html body main p.demo{background:rgba(255,255,255,.7)!important}
+html body main .tour-photo{background-color:#dfeeea!important}
