@@ -133,7 +133,7 @@ function ktConcierge(){
  return word(ktPrep.some((_,i)=>!data.checks.includes(i))?'準備は、ひとつずつで大丈夫です。':'準備は、ととのいました。')
 }
 function ktHome(){
- return `<div class="kt-page kt-home">${ktSampleBar()}${ktNowCard()}${ktConcierge()}${ktDoCard()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2><div class="kt-list">${ktOtherRows()}</div></section>${ktTogether()}${ktSenryu()}</div>`
+ return `<div class="kt-page kt-home">${ktSampleBar()}${ktNowCard()}${ktConcierge()}${ktDoCard()}${ktRepeat()}<section class="kt-block" aria-label="ほかにできること"><h2>ほかにできること</h2><div class="kt-list">${ktOtherRows()}</div></section>${ktTogether()}${ktSenryu()}</div>`
 }
 function ktToday(){const d=new Date();return `${d.getMonth()+1}月${d.getDate()}日 ${'日月火水木金土'[d.getDay()]}曜日`}
 home=ktHome;
@@ -143,8 +143,30 @@ const ktScenes=[[0,'assets/voyage-hero.webp','出発の前','準備をすすめ�
 function ktSceneNow(){return onboard()?1:after()?2:0}
 function ktSetScene(i){data.status=i;previewMode=i!==0;closeModal();if(tab==='home')render();else go('home');window.scrollTo(0,0)}
 function ktTest(){modal(`<h2>画面を試す</h2><p class="kt-test-lead">見たい場面を押してください。あとで、もとにもどせます。</p><div class="kt-scenes">${ktScenes.map(([i,src,n,sub])=>`<button class="${ktSceneNow()===i?'is-on':''}" onclick="ktSetScene(${i})"><span style="background-image:url('${src}')"></span><b>${n}</b><small>${ktSceneNow()===i?'いま見ている画面':sub}</small></button>`).join('')}</div>`)}
-function ktSampleBar(){const i=ktSceneNow();return i?`<div class="kt-sample" role="status"><span>「${ktScenes[i][2]}」の見本</span><button onclick="ktSetScene(0)">もとにもどす</button></div>`:''}
+function ktSampleBar(){return ''}
 openTest=ktTest;
+/* kt-22: 場面の切り替えは、いちばん上 (ロゴのすぐ下) にいつも出す */
+function ktSceneBar(){
+ let bar=document.getElementById('kt-scenebar');
+ if(!bar){bar=document.createElement('div');bar.id='kt-scenebar';bar.setAttribute('role','group');bar.setAttribute('aria-label','見る場面をえらぶ');document.querySelector('header').insertAdjacentElement('afterend',bar)}
+ const now=ktSceneNow();
+ bar.innerHTML=[[0,'乗る前'],[1,'旅のとちゅう'],[2,'乗ったあと']].map(([i,n])=>`<button class="${now===i?'is-on':''}" ${now===i?'aria-pressed="true"':'aria-pressed="false"'} onclick="ktSetScene(${i})">${n}</button>`).join('')
+}
+/* kt-22: 帰ってからは、次の船旅の割引をお知らせする札 */
+function ktRepeat(){
+ if(!after())return '';
+ return `<button class="kt-repeat" onclick="courses()" aria-label="リピーター割引。次の船旅を見る"><svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="70" cy="20" r="11" fill="#ffd25e"/><path d="M40 14v30M40 16l18 9-18 8z" fill="#ee8a73" stroke="#ee8a73" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 44h40v10H26z" fill="#fff" stroke="#23766f" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 49h.1M43 49h.1M53 49h.1" stroke="#23766f" stroke-width="4" stroke-linecap="round"/><path d="M12 54h72l-10 16H22z" fill="#23766f"/><path d="M4 74q11-7 22 0t22 0 22 0 22 0" fill="none" stroke="#7fcdbb" stroke-width="3.5" stroke-linecap="round"/></svg><span><em>リピーター割引</em><b>次の船旅が、おトクに</b></span>${ktIcon('arrow')}</button>`
+}
+/* kt-22: ひらいたときに、きょうの船旅川柳を見せる (押すか、少し待つと消える) */
+(function ktOpening(){
+ if(typeof voyageSenryu==='undefined')return;
+ try{if(sessionStorage.getItem('kt_open'))return;sessionStorage.setItem('kt_open','1')}catch(e){}
+ const i=Math.floor(Date.now()/86400000)%voyageSenryu.length,lines=voyageSenryu[i].split('/'),el=document.createElement('div');
+ el.id='kt-open';el.setAttribute('role','dialog');el.setAttribute('aria-label','きょうの船旅川柳　'+lines.join('　'));
+ el.innerHTML=`<div class="kt-open-card">${(typeof senryuArt!=='undefined'&&senryuArt[i])||''}<small>きょうの船旅川柳</small><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p></div><button type="button">はじめる</button>`;
+ let done=false;const close=()=>{if(done)return;done=true;el.classList.add('is-out');setTimeout(()=>el.remove(),450)};
+ el.addEventListener('click',close);document.body.appendChild(el);setTimeout(close,8000)
+})();
 
 /* 「いま」の3つのボタン → 地図をひらき、準備ができたら道案内まで進める */
 function ktMap(task){ktMapTask=task||null;go('portMap');if(ktMapTask)ktMapRun(0)}
@@ -286,6 +308,7 @@ render=function(){
  if(!main)$('#main').insertAdjacentHTML('afterbegin',`<button class="kt-back" onclick="go('${ktFrom}')">${ktIcon('back')}<span>「${{home:'いま',community:'みんな',mypage:'わたし'}[ktFrom]}」にもどる</span></button>`);
  if(tab==='portMap')ktMapTidy();
  document.body.dataset.ktTab=tab;
+ ktSceneBar();
  /* 画面が変わったときだけ、ふわっと出す (同じ画面の描き直しでは動かさない) */
  const m=$('#main');if(ktShown!==tab){ktShown=tab;m.classList.add('kt-enter');clearTimeout(ktEnterT);ktEnterT=setTimeout(()=>m.classList.remove('kt-enter'),900)}
 };
