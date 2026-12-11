@@ -19,6 +19,7 @@ const ktIcons={
  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
  qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/>',
+ house:'<path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>',
  map:'<path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/>',
  arrow:'<path d="m9 5 7 7-7 7"/>',
  back:'<path d="m15 5-7 7 7 7"/>'
@@ -32,7 +33,7 @@ function ktRow(ic,name,sub,act){return `<button class="kt-row" onclick="${act}">
 
 /* ---------- いま ---------- */
 const ktPrep=['パスポートなど、本人確認の書類を用意する','乗船の書類を用意する','集合する場所と時間を確かめる','お薬と手荷物を用意する'];
-const ktHero=(src,kicker,place,extra,cls)=>`<section class="kt-now kt-hero ${cls||''}" aria-label="${cls&&cls.includes('is-small')?'みんな':'いまの状況'}"><div class="kt-now-photo" style="background-image:url('${src}')" role="img" aria-label="旅の写真"></div><div class="kt-hero-body"><p class="kt-kicker">${kicker}</p><h1 class="kt-place">${place}</h1>${extra||''}</div></section>`;
+const ktHero=(src,kicker,place,extra,cls)=>`<section class="kt-now kt-hero ${cls||''}" aria-label="${cls&&cls.includes('is-small')?'つながる':'いまの状況'}"><div class="kt-now-photo" style="background-image:url('${src}')" role="img" aria-label="旅の写真"></div><div class="kt-hero-body"><p class="kt-kicker">${kicker}</p><h1 class="kt-place">${place}</h1>${extra||''}</div></section>`;
 const ktSpots=[['h-market','函館朝市','海の幸'],['h-kanemori','赤レンガ倉庫','おみやげ'],['h-goryokaku','五稜郭公園','星形のお堀']];
 const ktNeedLogin=()=>!appAccount&&!accountLoading?'<p class="kt-need">押すと、ログインの案内が出ます。</p>':'';
 function ktNowCard(){
@@ -272,7 +273,7 @@ function ktCommunity(){
  const friends=encounterItems('friends'),ids=ktFriendIds();
  if(!ids.length)ktWho='all';
  const posts=allPosts().filter(p=>ktWho==='all'||ids.includes(p.authorId));
- return `<div class="kt-page kt-everyone">${ktHero('assets/voyage-couple.webp',`${ktIcon('people')}<span>同じ船のみなさんと</span>`,'みんな','<p class="kt-hero-note">写真やひとことを、見せ合えます。</p>','is-text is-small')}
+ return `<div class="kt-page kt-everyone">${ktHero('assets/voyage-couple.webp',`${ktIcon('people')}<span>同じ船のみなさんと</span>`,'つながる','<p class="kt-hero-note">写真やひとことを、見せ合えます。</p>','is-text is-small')}
  <button class="kt-go" onclick="newPost()">${ktIcon('camera')}<span>写真をのせる</span></button>${ktNeedLogin()}
  <section class="kt-block kt-friends" aria-label="旅とも（船で出会った人）"><h2>旅とも<small>船で出会った人</small></h2>${friends.length?`<div class="kt-faces">${friends.map(f=>`<button onclick="encounterDetail('friends','${esc(f.id)}')"><i>${avatarMarkup(f.avatar,f.avatarImage)}</i><span>${esc(f.name)}</span></button>`).join('')}</div>`:'<p class="kt-quiet">仲よくなった人と、おたがいのQRを見せ合うと、ここに顔がならびます。</p>'}<button class="kt-wide" onclick="showMyFriendQR()">${ktIcon('qr')}旅ともを記録する</button></section>
  <section class="kt-block" aria-label="みんなの写真"><h2>${ktWho==='friends'?'旅ともの写真':'みんなの写真'}</h2>${ids.length?`<div class="kt-seg" role="group" aria-label="だれの写真を見るか">${[['all','みんな'],['friends','旅ともだけ']].map(([k,n])=>`<button class="${ktWho===k?'is-on':''}" aria-pressed="${ktWho===k}" onclick="ktWho='${k}';render()">${n}</button>`).join('')}</div>`:''}
@@ -283,14 +284,13 @@ community=ktCommunity;
 
 /* ---------- わたし ---------- */
 function ktMe(){
- if(accountLoading)return '<div class="kt-page"><h1 class="kt-title">わたし</h1><p class="kt-quiet">ログインの状態を確かめています…</p></div>';
+ if(accountLoading)return '<div class="kt-page"><h1 class="kt-title">サポート</h1><p class="kt-quiet">ログインの状態を確かめています…</p></div>';
  const signed=!!appAccount;
  const top=signed?`<section class="kt-profile"><button class="kt-profile-face" onclick="profile()" aria-label="名前と顔の絵を変える">${avatarMarkup(data.avatar,data.avatarImage)}</button><div><b>${esc(data.name)}さん</b><small><span>スタンプ ${total()}個</span><span>旅とも ${encounterItems('friends').length}人</span><span>投稿 ${myPostTotal}件</span></small></div><button class="kt-wide" onclick="profile()">名前と顔の絵を変える</button></section>`
  :`<section class="kt-do" aria-label="ログイン"><h2>ログインすると、記録が残ります</h2><p>写真をのせたり、準備のチェックを残したりできます。見るだけなら、ログインはいりません。</p><button class="kt-go" onclick="showLogin()">${ktIcon('me')}<span>ログインする</span></button></section>`;
- return `<div class="kt-page kt-me"><h1 class="kt-title">わたし</h1>${top}
+ return `<div class="kt-page kt-me"><h1 class="kt-title">サポート</h1><section class="kt-block" aria-label="こまったとき"><h2>こまったとき</h2><div class="kt-list">${ktRow('chat','相談する','日本語でお手伝いします',"go('support')")}${ktRow('help','使い方を見る','',"showQuickGuide()")}</div></section>${top}
  <section class="kt-block" aria-label="旅のこと"><h2>旅のこと</h2><div class="kt-list">${ktRow('assets/voyage-hero.webp','ご予約と旅の準備','持ち物や書類のチェック',"go('trip')")}${ktRow('assets/ports/y-yamashita.webp','旅の予定表','自分の予定も足せます',"go('plan')")}${ktRow('assets/ports/h-goryokaku.webp','寄港地のツアー',(data.tourBookings||[]).length?`お申し込み済み ${(data.tourBookings||[]).length}件`:'港での観光をえらぶ',"go('tours')")}</div></section>
  <section class="kt-block" aria-label="思い出"><h2>思い出</h2><div class="kt-list">${ktRow('stamp','スタンプ帳',`${Object.keys(data.visits).length}港 ・ スタンプ${total()}個`,"go('stamp')")}${signed?ktRow('camera','自分の投稿',`${myPostTotal}件`,'showMyPosts()'):''}</div></section>
- <section class="kt-block" aria-label="こまったとき"><h2>こまったとき</h2><div class="kt-list">${ktRow('chat','相談する','日本語でお手伝いします',"go('support')")}${ktRow('help','使い方を見る','',"showQuickGuide()")}${ktRow('eye','画面を試す','旅のとちゅうや、帰ってからの見本','ktTest()')}</div></section>
  <details class="kt-drawer"><summary>アカウントとデータ</summary>${signed?`<div id="account-sync">${accountStatus()}</div><button onclick="exportAccount()">自分のデータをダウンロード</button>`:''}<button onclick="showCommunityRules()">ご利用案内</button>${signed?'<button onclick="accountLink(event)">ログアウト</button>':''}${guestImportPanel()}${feedbackIsAdmin?'<h3>管理者メニュー</h3><button onclick="loadFeedback()">改善要望</button><button onclick="showReports()">投稿の通報</button><button onclick="showAudit()">操作履歴</button><button onclick="showBackups()">バックアップ</button>':''}</details></div>`
 }
 myPage=ktMe;
@@ -303,8 +303,8 @@ render=function(){
  ktBaseRender();
  const main=ktMainTabs.includes(tab);
  if(main)ktFrom=tab;
- $('#nav').innerHTML=[['home','now','いま'],['community','people','みんな'],['mypage','me','わたし']].map(([id,i,n])=>`<button class="${ktFrom===id?'active':''}" onclick="go('${id}')" ${ktFrom===id?'aria-current="page"':''}><span class="navicon">${ktIcon(i)}</span>${n}</button>`).join('');
- if(!main)$('#main').insertAdjacentHTML('afterbegin',`<button class="kt-back" onclick="go('${ktFrom}')">${ktIcon('back')}<span>「${{home:'いま',community:'みんな',mypage:'わたし'}[ktFrom]}」にもどる</span></button>`);
+ $('#nav').innerHTML=[['community','people','つながる'],['home','house','ホーム'],['mypage','help','サポート']].map(([id,i,n])=>`<button class="${id==='home'?'is-home ':''}${ktFrom===id?'active':''}" onclick="go('${id}')" ${ktFrom===id?'aria-current="page"':''}><span class="navicon">${ktIcon(i)}</span>${n}</button>`).join('');
+ if(!main)$('#main').insertAdjacentHTML('afterbegin',`<button class="kt-back" onclick="go('${ktFrom}')">${ktIcon('back')}<span>「${{home:'ホーム',community:'つながる',mypage:'サポート'}[ktFrom]}」にもどる</span></button>`);
  if(tab==='portMap')ktMapTidy();
  document.body.dataset.ktTab=tab;
  ktSceneBar();
@@ -312,7 +312,7 @@ render=function(){
  const m=$('#main');if(ktShown!==tab){ktShown=tab;m.classList.add('kt-enter');clearTimeout(ktEnterT);ktEnterT=setTimeout(()=>m.classList.remove('kt-enter'),900)}
 };
 /* はじめて開いたときの4枚の案内は自動では出さない (開いたらすぐ「いま、すること」が見えるように)。
-   案内は「わたし」→「使い方を見る」からいつでも見られる。 */
+   案内は「サポート」→「使い方を見る」からいつでも見られる。 */
 /* 上の帯のロゴ: 丸い印 + 濃い色の文字 (かんたん版だけ) */
 {const b=document.querySelector('header .brand');if(b)b.innerHTML=`<svg class="brand-logo" viewBox="0 0 220 56" role="img" aria-label="NIPPON CRUISE ニッポンクルーズ"><path d="M78 15q16-11 32-3t32-5" fill="none" stroke="#7fcdbb" stroke-width="3.4" stroke-linecap="round"/><path d="M96 20q13-6 25-1t22-5" fill="none" stroke="#f3a091" stroke-width="3.4" stroke-linecap="round"/><text x="110" y="45" text-anchor="middle" font-family="'Helvetica Neue',Arial,sans-serif" font-size="16.5" letter-spacing="5" fill="#2f3a3a">NIPPON CRUISE</text></svg>`}
 if(document.querySelector('#modal .voyage-onboarding'))closeModal();

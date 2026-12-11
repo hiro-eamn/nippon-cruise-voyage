@@ -689,3 +689,9 @@ html body header .headerActions .boarding-entry:not([hidden]){margin-left:auto!i
 html body header .headerActions .boarding-entry:not([hidden])~.notification-bell{margin-left:0!important}
 @media(max-width:372px){html body header .brand,html body header.is-onboard .brand{width:116px!important;max-width:116px!important}html body header{padding:0 8px!important}html body header .headerActions{gap:4px!important}html body header .headerActions .testbtn:not([hidden]){gap:2px;padding:0 6px 0 5px!important}html body header .headerActions .testbtn svg{width:17px!important;height:17px!important}html body header .headerActions .boarding-entry,html body header .headerActions .notification-bell{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}}
 html body .kt-dev-tag{display:inline-block;margin-right:8px;padding:1px 10px;border:1.5px dashed #c79a3a;border-radius:8px;background:#fff8e3;color:#7a5410;font-size:14px;font-style:normal;font-weight:700}
+/* kt-24: 下のメニューは「つながる・ホーム・サポート」。まんなかのホームは、ひとまわり大きく持ち上げる */
+html body nav#nav{overflow:visible!important}
+html body nav#nav button.is-home{position:relative;overflow:visible;font-size:17px!important;color:var(--kt-green-d)!important}
+html body nav#nav button.is-home .navicon{width:64px;height:64px;margin-top:-30px;border:4px solid #fff;background:linear-gradient(180deg,#2c8f86,#1b655f)!important;color:#fff!important;box-shadow:0 6px 14px rgba(35,118,111,.35)}
+html body nav#nav button.is-home .navicon .kt-ic{width:32px;height:32px}
+html body nav#nav button.is-home:not(.active) .navicon{background:linear-gradient(180deg,#5fb3a8,#3d958b)!important}
