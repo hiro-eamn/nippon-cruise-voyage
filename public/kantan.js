@@ -142,15 +142,14 @@ home=ktHome;
 const ktScenes=[[0,'assets/voyage-hero.webp','出発の前','準備をすすめる画面'],[1,'assets/ports/h-kanemori.webp','旅のとちゅう','港に着いた日の画面'],[2,'assets/voyage-couple.webp','帰ってから','思い出をのこす画面']];
 function ktSceneNow(){return onboard()?1:after()?2:0}
 function ktSetScene(i){data.status=i;previewMode=i!==0;closeModal();if(tab==='home')render();else go('home');window.scrollTo(0,0)}
-function ktTest(){modal(`<h2>画面を試す</h2><p class="kt-test-lead">見たい場面を押してください。あとで、もとにもどせます。</p><div class="kt-scenes">${ktScenes.map(([i,src,n,sub])=>`<button class="${ktSceneNow()===i?'is-on':''}" onclick="ktSetScene(${i})"><span style="background-image:url('${src}')"></span><b>${n}</b><small>${ktSceneNow()===i?'いま見ている画面':sub}</small></button>`).join('')}</div>`)}
+function ktTest(){modal(`<h2>状態を切り替える</h2><p class="kt-test-lead"><em class="kt-dev-tag">確認用</em>見たい場面を押すと、画面が切り替わります。</p><div class="kt-scenes">${ktScenes.map(([i,src,n,sub])=>`<button class="${ktSceneNow()===i?'is-on':''}" onclick="ktSetScene(${i})"><span style="background-image:url('${src}')"></span><b>${n}</b><small>${ktSceneNow()===i?'いま見ている画面':sub}</small></button>`).join('')}</div>`)}
 function ktSampleBar(){return ''}
 openTest=ktTest;
 /* kt-22: 場面の切り替えは、いちばん上 (ロゴのすぐ下) にいつも出す */
 function ktSceneBar(){
- let bar=document.getElementById('kt-scenebar');
- if(!bar){bar=document.createElement('div');bar.id='kt-scenebar';bar.setAttribute('role','group');bar.setAttribute('aria-label','見る場面をえらぶ');document.querySelector('header').insertAdjacentElement('afterend',bar)}
- const now=ktSceneNow();
- bar.innerHTML=[[0,'乗る前'],[1,'旅のとちゅう'],[2,'乗ったあと']].map(([i,n])=>`<button class="${now===i?'is-on':''}" ${now===i?'aria-pressed="true"':'aria-pressed="false"'} onclick="ktSetScene(${i})">${n}</button>`).join('')
+ const old=document.getElementById('kt-scenebar');if(old)old.remove();
+ const t=document.querySelector('header .testbtn');
+ if(t&&!t.dataset.kt){t.dataset.kt='1';t.setAttribute('aria-label','状態を切り替える (確認用)');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.3L20 15.5M20 20v-4.5h-4.5"/></svg><span>状態切替</span>'}
 }
 /* kt-22: 帰ってからは、次の船旅の割引をお知らせする札 */
 function ktRepeat(){
@@ -163,7 +162,7 @@ function ktRepeat(){
  try{if(sessionStorage.getItem('kt_open'))return;sessionStorage.setItem('kt_open','1')}catch(e){}
  const i=Math.floor(Date.now()/86400000)%voyageSenryu.length,lines=voyageSenryu[i].split('/'),el=document.createElement('div');
  el.id='kt-open';el.setAttribute('role','dialog');el.setAttribute('aria-label','きょうの船旅川柳　'+lines.join('　'));
- el.innerHTML=`<div class="kt-open-card">${(typeof senryuArt!=='undefined'&&senryuArt[i])||''}<small>きょうの船旅川柳</small><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p></div><button type="button">はじめる</button>`;
+ el.innerHTML=`<small>きょうの一句</small><div class="kt-open-card"><i class="kt-open-hole"></i><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p><div class="kt-open-foot"><i class="kt-open-seal">船旅<br>川柳</i>${(typeof senryuArt!=='undefined'&&senryuArt[i])||''}</div></div><button type="button">はじめる</button>`;
  let done=false;const close=()=>{if(done)return;done=true;el.classList.add('is-out');setTimeout(()=>el.remove(),450)};
  el.addEventListener('click',close);document.body.appendChild(el);setTimeout(close,8000)
 })();

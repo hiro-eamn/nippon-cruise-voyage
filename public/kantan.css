@@ -654,11 +654,6 @@ html body .kt-conc-temp small{max-width:160%;white-space:nowrap;overflow:hidden;
 html body .kt-wear li{align-self:flex-start}
 
 /* ---------- kt-22: 場面の切り替え (ロゴの下)、リピーター割引の札、ひらいたときの川柳 ---------- */
-html body #kt-scenebar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:520px;margin:0 auto;padding:2px 12px 8px;box-sizing:border-box}
-html body #kt-scenebar button{min-height:44px;margin:0;padding:4px 2px;border:1.5px solid var(--kt-line)!important;border-radius:999px!important;background:#fff!important;color:var(--kt-sub)!important;font-size:15px;font-weight:700;line-height:1.2;box-shadow:none!important;white-space:nowrap}
-html body #kt-scenebar button.is-on{border-color:var(--kt-green)!important;background:var(--kt-green)!important;color:#fff!important}
-html body[data-kt-tab="portMap"] #kt-scenebar{display:none}
-@media(max-width:350px){html body #kt-scenebar{padding:2px 8px 8px}html body #kt-scenebar button{font-size:14px}}
 html body .kt-repeat{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;margin:0;padding:10px 14px 10px 10px;border:0!important;border-radius:22px!important;background:linear-gradient(100deg,#fde3dc,#fff4d9)!important;color:var(--kt-ink)!important;text-align:left;box-shadow:var(--kt-shadow)!important}
 html body .kt-repeat>svg:first-child{flex:none;width:92px;height:76px}
 html body .kt-repeat>span{flex:1;display:grid;gap:4px;justify-items:start}
@@ -667,13 +662,30 @@ html body .kt-repeat b{font-size:19px;line-height:1.4}
 html body .kt-repeat>.kt-ic{flex:none;width:24px;height:24px;color:var(--kt-gold)}
 html body .kt-repeat:active{transform:scale(.98)}
 @media(max-width:350px){html body .kt-repeat>svg:first-child{width:72px;height:60px}html body .kt-repeat b{font-size:17px}}
-#kt-open{position:fixed;inset:0;z-index:9999;display:grid;align-content:center;justify-items:center;gap:26px;padding:24px;background:linear-gradient(180deg,#e9f7f2,#fff 55%,#fdeee9);animation:kt-open-in .5s ease both;transition:opacity .45s ease}
+#kt-open{position:fixed;inset:0;z-index:9999;display:grid;align-content:center;justify-items:center;gap:18px;padding:20px;background:radial-gradient(120% 80% at 50% 0,#f4efe2,#e7efe6 60%,#dfeae4);animation:kt-open-in .5s ease both;transition:opacity .45s ease}
 #kt-open.is-out{opacity:0;pointer-events:none}
-#kt-open .kt-open-card{display:grid;justify-items:center;gap:10px;width:100%;max-width:340px;padding:28px 20px 30px;border-radius:28px;background:#fff;box-shadow:0 1px 2px rgba(40,80,75,.05),0 14px 34px rgba(40,80,75,.12)}
-#kt-open .senryu-art{position:static;width:128px;height:128px;transform:none}
-#kt-open small{font-size:15px;font-weight:700;letter-spacing:.12em;color:#a2573f}
-#kt-open p{display:grid;gap:4px;margin:4px 0 0;font-family:"Hiragino Mincho ProN","Zen Old Mincho","Yu Mincho",serif;font-size:26px;font-weight:700;line-height:1.6;color:#2f3a3a;text-align:center}
-#kt-open button{min-width:200px;min-height:56px;margin:0;padding:8px 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#257f77,#1b655f);color:#fff;font-size:19px;font-weight:700;font-family:inherit;box-shadow:0 8px 18px rgba(35,118,111,.25)}
+#kt-open>small{font-family:"Hiragino Mincho ProN","Zen Old Mincho","Yu Mincho",serif;font-size:17px;font-weight:700;letter-spacing:.4em;text-indent:.4em;margin-bottom:18px;color:#6b5a3c}
+#kt-open .kt-open-card{position:relative;display:grid;justify-items:center;gap:14px;width:214px;padding:46px 18px 18px;border-radius:3px;background:linear-gradient(180deg,#fffdf6,#fbf4e2);box-shadow:0 1px 1px rgba(90,71,36,.14),6px 12px 26px rgba(90,71,36,.22);transform:rotate(-1.5deg);animation:kt-tanzaku .9s cubic-bezier(.2,.8,.2,1) both}
+#kt-open .kt-open-card::before{content:"";position:absolute;inset:7px;border:1px solid #c9ad6a;border-radius:2px;pointer-events:none}
+#kt-open .kt-open-card::after{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:26px;margin-left:-1px;background:#b0453d}
+#kt-open .kt-open-hole{position:absolute;left:50%;top:16px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#e7efe6;box-shadow:inset 0 1px 2px rgba(90,71,36,.35)}
+#kt-open p{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;display:block;height:300px;margin:0;font-family:"Hiragino Mincho ProN","Zen Old Mincho","Yu Mincho",serif;font-size:29px;font-weight:700;line-height:1.9;letter-spacing:.16em;color:#3a2f1c;text-align:start;white-space:nowrap}
+#kt-open p span{display:block}
+#kt-open p span:nth-child(2){padding-top:1.2em}
+#kt-open p span:nth-child(3){padding-top:2.4em}
+#kt-open .kt-open-foot{display:flex;align-items:flex-end;justify-content:space-between;width:100%;padding:0 4px}
+#kt-open .senryu-art{position:static;width:84px;height:84px;transform:none}
+#kt-open .kt-open-seal{display:grid;place-items:center;width:46px;height:46px;border:2px solid #b0453d;border-radius:5px;color:#b0453d;font-family:"Hiragino Mincho ProN","Zen Old Mincho","Yu Mincho",serif;font-size:15px;font-style:normal;font-weight:700;line-height:1.2;letter-spacing:.06em;text-align:center;transform:rotate(3deg)}
+#kt-open button{min-width:200px;min-height:56px;margin:6px 0 0;padding:8px 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#257f77,#1b655f);color:#fff;font-size:19px;font-weight:700;font-family:inherit;box-shadow:0 8px 18px rgba(35,118,111,.25)}
 @keyframes kt-open-in{from{opacity:0}to{opacity:1}}
-@media(max-width:350px){#kt-open p{font-size:22px}#kt-open .senryu-art{width:104px;height:104px}}
-@media(prefers-reduced-motion:reduce){#kt-open{animation:none;transition:none}}
+@keyframes kt-tanzaku{from{opacity:0;transform:translateY(-26px) rotate(-5deg)}to{opacity:1;transform:rotate(-1.5deg)}}
+@media(max-height:700px){#kt-open{gap:10px}#kt-open p{height:250px;font-size:25px}#kt-open .kt-open-card{width:190px;padding-top:40px;gap:8px}#kt-open .senryu-art{width:64px;height:64px}#kt-open button{min-height:50px}}
+@media(prefers-reduced-motion:reduce){#kt-open,#kt-open .kt-open-card{animation:none;transition:none}}
+/* kt-23: 状態の切り替えは、ヘッダーの中の「確認用」ボタン (点線のふち) */
+html body header .headerActions .testbtn:not([hidden]){display:inline-flex!important;order:-1;flex:none;align-items:center;gap:4px;height:44px!important;min-height:44px!important;max-width:none!important;width:auto!important;min-width:0!important;margin:0!important;padding:0 10px 0 8px!important;border:1.5px dashed #c79a3a!important;border-radius:12px!important;background:#fff8e3!important;color:#7a5410!important;box-shadow:none!important;font-size:14px!important;overflow:visible}
+html body header .headerActions .testbtn svg{width:20px!important;height:20px!important;flex:none}
+html body header .headerActions .testbtn span{display:block!important;font-size:14px!important;font-weight:700!important;letter-spacing:0!important;line-height:1.2!important;white-space:nowrap}
+html body header .headerActions .boarding-entry:not([hidden]){margin-left:auto!important}
+html body header .headerActions .boarding-entry:not([hidden])~.notification-bell{margin-left:0!important}
+@media(max-width:372px){html body header .brand,html body header.is-onboard .brand{width:116px!important;max-width:116px!important}html body header{padding:0 8px!important}html body header .headerActions{gap:4px!important}html body header .headerActions .testbtn:not([hidden]){gap:2px;padding:0 6px 0 5px!important}html body header .headerActions .testbtn svg{width:17px!important;height:17px!important}html body header .headerActions .boarding-entry,html body header .headerActions .notification-bell{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}}
+html body .kt-dev-tag{display:inline-block;margin-right:8px;padding:1px 10px;border:1.5px dashed #c79a3a;border-radius:8px;background:#fff8e3;color:#7a5410;font-size:14px;font-style:normal;font-weight:700}
