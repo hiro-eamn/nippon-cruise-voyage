@@ -695,3 +695,17 @@ html body nav#nav button.is-home{position:relative;overflow:visible;font-size:17
 html body nav#nav button.is-home .navicon{width:64px;height:64px;margin-top:-30px;border:4px solid #fff;background:linear-gradient(180deg,#2c8f86,#1b655f)!important;color:#fff!important;box-shadow:0 6px 14px rgba(35,118,111,.35)}
 html body nav#nav button.is-home .navicon .kt-ic{width:32px;height:32px}
 html body nav#nav button.is-home:not(.active) .navicon{background:linear-gradient(180deg,#5fb3a8,#3d958b)!important}
+/* kt-25: 準備の数字は押せる (ほかの準備を見る)。済みは、もどせる */
+html body .kt-steps{gap:6px}
+html body .kt-steps button{display:grid;place-items:center;flex:none;width:46px;height:46px;min-height:46px;margin:0;padding:0;border:1.5px solid #b9cbc6!important;border-radius:50%!important;background:#fff!important;color:var(--kt-sub)!important;font-size:17px;font-weight:700;box-shadow:none!important}
+html body .kt-steps button.is-done{border-color:var(--kt-green)!important;background:var(--kt-green)!important;color:#fff!important}
+html body .kt-steps button.is-cur{outline:3px solid var(--kt-coral);outline-offset:2px}
+html body .kt-steps button .kt-ic{width:20px;height:20px}
+html body .kt-do p.kt-steps-hint{margin:-6px 0 0;font-size:14px;line-height:1.5;color:var(--kt-sub)}
+html body .kt-done-tag{display:inline-flex;align-items:center;gap:4px;margin:0 8px 2px 0;padding:2px 12px 2px 8px;border-radius:999px;background:var(--kt-mint);color:var(--kt-green-d);font-size:15px;font-style:normal;font-weight:700;vertical-align:middle}
+html body .kt-done-tag .kt-ic{width:18px;height:18px}
+html body .kt-undo{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;font-size:18px}
+html body .kt-undo .kt-ic{width:22px;height:22px}
+@media(max-width:350px){html body .kt-steps button{width:44px;height:44px;min-height:44px}html body .kt-steps span{font-size:14px}}
+html body .kt-steps span{white-space:nowrap}
+@media(max-width:350px){html body .kt-steps{gap:4px}html body .kt-steps span{margin-left:2px}}

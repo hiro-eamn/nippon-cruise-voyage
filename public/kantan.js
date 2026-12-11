@@ -42,6 +42,7 @@ function ktNowCard(){
  const days=data.status===6?3:sampleCountdownDays();
  return ktHero('assets/voyage-hero.webp',`${ktIcon('ship')}<span>日本一周 10日間の旅</span>`,`<span>出港まで あと</span>${days}<span>日</span>`,`<p class="kt-pill">${ktIcon('ship')}<span>出港</span><b>${esc(sampleDepartureLabel())}</b><span>横浜から</span></p>`,'is-count')
 }
+let ktPick=null;
 function ktDoCard(){
  const head=`<p class="kt-do-label"><i></i>いま、すること${appAccount&&data.name?`<em>${esc(data.name)}さん</em>`:''}</p>`;
  if(onboard())return `<div class="kt-tiles"><button class="is-mint" onclick="ktMap()">${ktIcon('map')}<span>寄港地の地図${ktIcon('arrow')}</span></button><button class="is-coral" onclick="go('shipMap')">${ktIcon('ship')}<span>船の中の地図${ktIcon('arrow')}</span></button></div>
@@ -49,10 +50,13 @@ function ktDoCard(){
  <div class="kt-spots">${ktSpots.map(([id,n,sub])=>`<button onclick="ktMap('spot:${id}')"><span style="background-image:url('assets/ports/${id}.webp')"></span><b>${n}</b><small>${sub}</small></button>`).join('')}</div>
  <div class="kt-pair"><button class="kt-sub" onclick="ktMap('bus')">${ktIcon('bus')}<span>近くの<br>バス停へ</span></button><button class="kt-sub" onclick="ktMap('ship')">${ktIcon('ship')}<span>船へ<br>帰る道</span></button></div><p class="kt-fine">時刻や場所は見本です。</p></section>`;
  if(after())return `<section class="kt-do" aria-label="いま、すること">${head}<h2>旅の写真を、1枚のせる</h2><p>ひとことを添えると、同じ船に乗ったみなさんに届きます。</p><button class="kt-go" onclick="newPost()">${ktIcon('camera')}<span>写真をのせる</span></button>${ktNeedLogin()}</section>`;
- const next=ktPrep.findIndex((_,i)=>!data.checks.includes(i)),done=data.checks.length;
- const dots=`<div class="kt-steps" role="img" aria-label="準備は4つのうち${done}つ済み">${ktPrep.map((_,i)=>`<i class="${data.checks.includes(i)?'is-done':''}">${data.checks.includes(i)?ktIcon('check'):i+1}</i>`).join('')}<span>${done<4?`のこり ${4-done}つ`:'ぜんぶ済み'}</span></div>`;
- if(next<0)return `<section class="kt-do" aria-label="いま、すること">${head}<h2>準備は、ととのいました</h2><p>あとは、出港の日を待つだけです。</p>${dots}<button class="kt-go" onclick="go('plan')">${ktIcon('cal')}<span>旅の予定を見る</span></button></section>`;
- return `<section class="kt-do" aria-label="いま、すること">${head}<h2>${ktPrep[next]}</h2>${dots}<button class="kt-go" onclick="checkItem(${next},true)">${ktIcon('check')}<span>できました</span></button>${ktNeedLogin()}<button class="kt-link" onclick="packing()">持ち物と服装を見る</button></section>`
+ const next=ktPrep.findIndex((_,i)=>!data.checks.includes(i)),done=ktPrep.filter((_,i)=>data.checks.includes(i)).length;
+ /* 数字を押すと、ほかの準備も見られる。済みにしたものは、もどせる */
+ const cur=ktPick!=null?ktPick:next,isDone=i=>data.checks.includes(i);
+ const dots=`<div class="kt-steps" role="group" aria-label="準備は4つのうち${done}つ済み。数字を押すと、その準備が見られます">${ktPrep.map((t,i)=>`<button type="button" class="${isDone(i)?'is-done':''}${i===cur?' is-cur':''}" aria-pressed="${i===cur}" aria-label="${i+1}番 ${t}${isDone(i)?' (済み)':''}" onclick="ktPick=${i};render()">${isDone(i)?ktIcon('check'):i+1}</button>`).join('')}<span>${done<4?`のこり ${4-done}つ`:'ぜんぶ済み'}</span></div><p class="kt-steps-hint">数字を押すと、ほかの準備も見られます。</p>`;
+ if(cur<0)return `<section class="kt-do" aria-label="いま、すること">${head}<h2>準備は、ととのいました</h2><p>あとは、出港の日を待つだけです。</p>${dots}<button class="kt-go" onclick="go('plan')">${ktIcon('cal')}<span>旅の予定を見る</span></button></section>`;
+ if(isDone(cur))return `<section class="kt-do" aria-label="いま、すること">${head}<h2><em class="kt-done-tag">${ktIcon('check')}済み</em>${ktPrep[cur]}</h2>${dots}<button class="kt-wide kt-undo" onclick="checkItem(${cur},false)">${ktIcon('back')}まだでした (もどす)</button>${next>=0?`<button class="kt-link" onclick="ktPick=null;render()">つぎの準備にすすむ</button>`:`<button class="kt-link" onclick="ktPick=null;render()">とじる</button>`}</section>`;
+ return `<section class="kt-do" aria-label="いま、すること">${head}<h2>${ktPrep[cur]}</h2>${dots}<button class="kt-go" onclick="ktPick=null;checkItem(${cur},true)">${ktIcon('check')}<span>できました</span></button>${ktNeedLogin()}<button class="kt-link" onclick="packing()">持ち物と服装を見る</button></section>`
 }
 function ktOtherRows(){
  const bookings=(data.tourBookings||[]).length,help=ktRow('chat','こまったら相談する','日本語でお手伝いします',"go('support')");
