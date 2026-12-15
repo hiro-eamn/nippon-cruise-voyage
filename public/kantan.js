@@ -167,7 +167,7 @@ function ktRepeat(){
  try{if(sessionStorage.getItem('kt_open'))return;sessionStorage.setItem('kt_open','1')}catch(e){}
  const i=Math.floor(Date.now()/86400000)%voyageSenryu.length,lines=voyageSenryu[i].split('/'),el=document.createElement('div');
  el.id='kt-open';el.setAttribute('role','dialog');el.setAttribute('aria-label','きょうの船旅川柳　'+lines.join('　'));
- el.innerHTML=`<small>きょうの一句</small><div class="kt-open-card"><i class="kt-open-hole"></i><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p><div class="kt-open-foot"><i class="kt-open-seal">船旅<br>川柳</i>${(typeof senryuArt!=='undefined'&&senryuArt[i])||''}</div></div><button type="button">はじめる</button>`;
+ el.innerHTML=`<div class="kt-open-glass"><small>きょうの一句</small><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p><button type="button">はじめる</button></div>`;
  let done=false;const close=()=>{if(done)return;done=true;el.classList.add('is-out');setTimeout(()=>el.remove(),450)};
  el.addEventListener('click',close);document.body.appendChild(el);setTimeout(close,8000)
 })();
