@@ -318,6 +318,6 @@ render=function(){
 /* はじめて開いたときの4枚の案内は自動では出さない (開いたらすぐ「いま、すること」が見えるように)。
    案内は「サポート」→「使い方を見る」からいつでも見られる。 */
 /* 上の帯のロゴ: 丸い印 + 濃い色の文字 (かんたん版だけ) */
-{const b=document.querySelector('header .brand');if(b)b.innerHTML=`<svg class="brand-logo" viewBox="0 0 220 56" role="img" aria-label="NIPPON CRUISE ニッポンクルーズ"><path d="M78 15q16-11 32-3t32-5" fill="none" stroke="#7fcdbb" stroke-width="3.4" stroke-linecap="round"/><path d="M96 20q13-6 25-1t22-5" fill="none" stroke="#f3a091" stroke-width="3.4" stroke-linecap="round"/><text x="110" y="45" text-anchor="middle" font-family="'Helvetica Neue',Arial,sans-serif" font-size="16.5" letter-spacing="5" fill="#2f3a3a">NIPPON CRUISE</text></svg>`}
+{const b=document.querySelector('header .brand');if(b)b.innerHTML=`<svg class="brand-logo" viewBox="0 0 206 60" role="img" aria-label="NIPPON CRUISE ニッポンクルーズ"><image href="assets/logo-ship.png" x="0" y="1" width="74" height="58" preserveAspectRatio="xMidYMid meet"/><text font-family="'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="3.2" fill="#1d2c55"><tspan x="86" y="27">NIPPON</tspan><tspan x="86" y="52">CRUISE</tspan></text></svg>`}
 if(document.querySelector('#modal .voyage-onboarding'))closeModal();
 render();
