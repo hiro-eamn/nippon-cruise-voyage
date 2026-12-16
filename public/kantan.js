@@ -167,7 +167,8 @@ function ktRepeat(){
  try{if(sessionStorage.getItem('kt_open'))return;sessionStorage.setItem('kt_open','1')}catch(e){}
  const i=Math.floor(Date.now()/86400000)%voyageSenryu.length,lines=voyageSenryu[i].split('/'),el=document.createElement('div');
  el.id='kt-open';el.setAttribute('role','dialog');el.setAttribute('aria-label','きょうの船旅川柳　'+lines.join('　'));
- el.innerHTML=`<div class="kt-open-glass"><small>きょうの一句</small><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p><button type="button">はじめる</button></div>`;
+ const d=new Date(),day=`${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`;
+ el.innerHTML=`<div class="kt-open-bg"></div><div class="kt-open-glass"><small><i></i>きょうの一句<i></i></small><em class="kt-open-date">${day}</em><p>${lines.map(l=>`<span>${l}</span>`).join('')}</p><button type="button">はじめる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><i class="kt-open-bar"></i></div>`;
  let done=false;const close=()=>{if(done)return;done=true;el.classList.add('is-out');setTimeout(()=>el.remove(),450)};
  el.addEventListener('click',close);document.body.appendChild(el);setTimeout(close,8000)
 })();

@@ -746,3 +746,27 @@ html body main#main .kt-row::before{display:none!important}
 html body main#main .kt-sub{background:var(--kt-tint)!important;color:var(--kt-navy)!important}
 html body main#main .kt-row i:not(.is-photo){background:var(--kt-tint)!important;color:var(--kt-navy)!important}
 html body main#main .kt-tiles button.is-mint{background:var(--kt-tint)!important;color:var(--kt-navy)!important}
+/* kt-29: 固定のもの (上の帯・下のメニュー) は、うすい影で地と見分けがつくように。ひらいたときの川柳は、写真がゆっくり動き、句が1行ずつ出る */
+html body header{box-shadow:0 1px 0 rgba(29,44,85,.08),0 6px 18px rgba(29,44,85,.07)!important}
+html body nav#nav{box-shadow:0 0 0 1px rgba(29,44,85,.07),0 12px 30px rgba(29,44,85,.2)!important}
+#kt-open{overflow:hidden;background:#0f1a36}
+#kt-open .kt-open-bg{position:absolute;inset:0;background:url(assets/voyage-hero.webp) 60% center/cover;animation:kt-open-zoom 9s ease-out both}
+#kt-open::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,48,.38),rgba(13,22,48,.05) 42%,rgba(13,22,48,.6));pointer-events:none}
+#kt-open .kt-open-glass{position:relative;z-index:1;padding:30px 28px 22px;border:1px solid rgba(255,255,255,.24);border-radius:30px;background:rgba(16,26,56,.46);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+#kt-open .kt-open-glass small{display:flex;align-items:center;gap:12px;margin:0;font-size:15px;letter-spacing:.35em;text-indent:.35em}
+#kt-open .kt-open-glass small i{width:26px;height:1px;background:#c8a45c}
+#kt-open .kt-open-date{margin:8px 0 16px;font-style:normal;font-size:14px;letter-spacing:.14em;color:rgba(255,255,255,.82)}
+#kt-open p{height:300px}
+#kt-open p span{animation:kt-open-line 1s cubic-bezier(.2,.7,.2,1) both}
+#kt-open p span:nth-child(1){animation-delay:.6s}
+#kt-open p span:nth-child(2){animation-delay:1.3s}
+#kt-open p span:nth-child(3){animation-delay:2s}
+#kt-open button{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;border-radius:999px;color:#16224a}
+#kt-open button svg{width:22px;height:22px}
+#kt-open .kt-open-bar{position:relative;width:100%;height:3px;margin-top:16px;border-radius:2px;background:rgba(255,255,255,.24);overflow:hidden}
+#kt-open .kt-open-bar::after{content:"";position:absolute;inset:0;background:#c8a45c;transform-origin:left;animation:kt-open-bar 8s linear both}
+@keyframes kt-open-zoom{from{transform:scale(1.12)}to{transform:none}}
+@keyframes kt-open-line{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes kt-open-bar{from{transform:scaleX(0)}to{transform:none}}
+@media(max-height:700px){#kt-open .kt-open-glass{padding:20px 24px 16px}#kt-open .kt-open-date{margin:4px 0 8px}#kt-open p{height:240px}#kt-open button{margin-top:10px}#kt-open .kt-open-bar{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){#kt-open .kt-open-bg,#kt-open p span,#kt-open .kt-open-bar::after{animation:none}}
