@@ -770,3 +770,9 @@ html body nav#nav{box-shadow:0 0 0 1px rgba(29,44,85,.07),0 12px 30px rgba(29,44
 @keyframes kt-open-bar{from{transform:scaleX(0)}to{transform:none}}
 @media(max-height:700px){#kt-open .kt-open-glass{padding:20px 24px 16px}#kt-open .kt-open-date{margin:4px 0 8px}#kt-open p{height:240px}#kt-open button{margin-top:10px}#kt-open .kt-open-bar{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){#kt-open .kt-open-bg,#kt-open p span,#kt-open .kt-open-bar::after{animation:none}}
+/* kt-30: 動かない背景をもどす (kt-28 で消していた)。下に紺の波と金の線、地は上から下へ色が変わる。中身だけが上をすべる */
+html{background:#eef1f7!important}
+html body{background:transparent!important}
+html body::before{display:block!important;content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' preserveAspectRatio='none'%3E%3Cpath d='M0 62q50-34 100 0t100 0 100 0 100 0' fill='none' stroke='%23c8a45c' stroke-width='2' stroke-opacity='.9'/%3E%3Cg fill='%231d2c55'%3E%3Cpath d='M0 70q50-34 100 0t100 0 100 0 100 0v190H0z' fill-opacity='.14'/%3E%3Cpath d='M-50 122q50-30 100 0t100 0 100 0 100 0 100 0v138H-50z' fill-opacity='.2'/%3E%3Cpath d='M0 176q50-26 100 0t100 0 100 0 100 0v84H0z' fill-opacity='.3'/%3E%3C/g%3E%3C/svg%3E") 0 100%/100% min(370px,44%) no-repeat,
+ linear-gradient(180deg,#f6f3ea 0%,#eef1f7 38%,#d3dbec 100%)}
