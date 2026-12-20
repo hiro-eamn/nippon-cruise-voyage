@@ -304,6 +304,20 @@ myPage=ktMe;
 const ktBaseGo=go;
 go=function(next){if(ktMainTabs.includes(next))ktFrom=next;ktBaseGo(next)};
 const ktBaseRender=render;
+/* kt-31: 動かない背景 (空・お日さま・港の影絵・波)。空の色は時間で、港の影絵は場面で変わる */
+const ktPorts={
+ y:'<svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMax meet"><g fill="currentColor"><path d="M58 110V30l4-7h20l4 7v80zM98 110V62q12-10 24 0v48zM126 110V70q11-9 22 0v40zM152 110V78q10-8 20 0v32zM186 110V50q36 8 36 60zM334 110V90l10-8 10 8 10-8 10 8 10-8 10 8v20zM274 110l13-48h6l13 48h-6l-10-38-10 38z"/><circle cx="290" cy="62" r="5"/></g><g fill="none" stroke="currentColor"><circle cx="290" cy="62" r="37" stroke-width="4"/><path d="M290 25v74M253 62h74M264 36l52 52M316 36l-52 52" stroke-width="1.6"/></g></svg>',
+ h:'<svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMax meet"><g fill="currentColor"><path d="M0 110C40 102 70 54 118 41c20-5 32-1 48 5 42 16 62 56 104 64zM114 42V22h3v20zM125 40V15h3v25zM137 41V25h3v16zM262 110V86h22v24zM268 86V72l5-9 5 9v14zM272 63v-9h2v9zM269 57h8v2h-8zM316 110V46h8v64zM301 46l7-15h24l7 15-6 6h-26zM319 31V17h2v14zM346 110V92l9-7 9 7 9-7 9 7 9-7 9 7v18z"/></g></svg>'
+};
+function ktBackdrop(){
+ let el=document.getElementById('kt-sky');
+ if(!el){el=document.createElement('div');el.id='kt-sky';el.setAttribute('aria-hidden','true');el.innerHTML='<div class="kt-sea"><i class="kt-sky-orb"></i><i class="kt-sky-port"></i><i class="kt-w1"></i><i class="kt-w2"></i><i class="kt-w3"></i></div>';document.body.prepend(el);document.documentElement.classList.add('kt-sky-on')}
+ const h=new Date().getHours();
+ document.documentElement.dataset.ktTime=window.ktTimeTest||(h>=5&&h<10?'morning':h>=10&&h<16?'day':h>=16&&h<19?'evening':'night');
+ const p=onboard()?'h':'y';
+ if(el.dataset.port!==p){el.dataset.port=p;el.querySelector('.kt-sky-port').innerHTML=ktPorts[p]}
+}
+setInterval(ktBackdrop,300000);
 render=function(){
  ktBaseRender();
  const main=ktMainTabs.includes(tab);
@@ -312,6 +326,7 @@ render=function(){
  if(!main)$('#main').insertAdjacentHTML('afterbegin',`<button class="kt-back" onclick="go('${ktFrom}')">${ktIcon('back')}<span>「${{home:'ホーム',community:'つながる',mypage:'サポート'}[ktFrom]}」にもどる</span></button>`);
  if(tab==='portMap')ktMapTidy();
  document.body.dataset.ktTab=tab;
+ ktBackdrop();
  ktSceneBar();
  /* 画面が変わったときだけ、ふわっと出す (同じ画面の描き直しでは動かさない) */
  const m=$('#main');if(ktShown!==tab){ktShown=tab;m.classList.add('kt-enter');clearTimeout(ktEnterT);ktEnterT=setTimeout(()=>m.classList.remove('kt-enter'),900)}
